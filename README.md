@@ -7,6 +7,7 @@ Reusable instructions for AI coding agents. Each skill is a folder containing a 
 | Skill | Purpose |
 | --- | --- |
 | [w3-feature-documentation](skills/w3-feature-documentation/SKILL.md) | Create and maintain a product feature catalogue, user stories, and acceptance criteria. |
+| [w3-git-github](skills/w3-git-github/SKILL.md) | Apply shared Git and GitHub practices for tracked delivery, issues, pull requests, and reviews. |
 | [w3-skill-improvement](skills/w3-skill-improvement/SKILL.md) | Propose actionable improvements to W3 Frame skills as GitHub issues. |
 
 ## Install in a project
@@ -32,6 +33,16 @@ npx skills add W3-Frame/agent-skills --skill w3-skill-improvement
 ```
 
 It searches for existing proposals and, when authorized, creates a sanitized issue in this repository. `w3-feature-documentation` invokes it when available and it discovers a concrete improvement. Skills do not run automatically on every agent action; install both skills in the same scope and agent for this workflow.
+
+## Git and GitHub workflow
+
+Install `w3-git-github` for tracked delivery and relevant Git or GitHub tasks:
+
+```sh
+npx skills add W3-Frame/agent-skills --skill w3-git-github
+```
+
+The [manual setup guide](skills/w3-git-github/references/setup.md) covers project and user scope, explicit invocation and optional reminders for Codex and Claude Code. Installation or instruction-file changes are only performed when requested; automatic skill selection is not guaranteed.
 
 ## Upgrading from the previous name
 
