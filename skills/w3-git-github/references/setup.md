@@ -2,10 +2,10 @@
 
 Supported environments for this guide: Codex and Claude Code. Perform these steps only when requested; preserve existing files and instructions. Copy the entire `w3-git-github` folder, including `references`, from this collection into the appropriate location:
 
-| Environment | Project scope, relative to project root | User scope |
-| --- | --- | --- |
-| Codex | `.agents/skills/w3-git-github/` | `~/.agents/skills/w3-git-github/` |
-| Claude Code | `.claude/skills/w3-git-github/` | `~/.claude/skills/w3-git-github/` |
+| Environment | Project scope, relative to project root | User scope                        |
+| ----------- | --------------------------------------- | --------------------------------- |
+| Codex       | `.agents/skills/w3-git-github/`         | `~/.agents/skills/w3-git-github/` |
+| Claude Code | `.claude/skills/w3-git-github/`         | `~/.claude/skills/w3-git-github/` |
 
 Alternatively use `npx skills add W3-Frame/agent-skills --skill w3-git-github`, select the intended agent and review the proposed project installation; `-g` selects user scope. Repository access is required. Existing installations should be updated deliberately.
 

@@ -4,11 +4,11 @@ Reusable instructions for AI coding agents. Each skill is a folder containing a 
 
 ## Available skills
 
-| Skill | Purpose |
-| --- | --- |
-| [w3-feature-documentation](skills/w3-feature-documentation/SKILL.md) | Create and maintain a product feature catalogue, user stories, and acceptance criteria. |
-| [w3-git-github](skills/w3-git-github/SKILL.md) | Apply shared Git and GitHub practices for tracked delivery, issues, pull requests, and reviews. |
-| [w3-skill-improvement](skills/w3-skill-improvement/SKILL.md) | Propose actionable improvements to W3 Frame skills as GitHub issues. |
+| Skill                                                                | Purpose                                                                                         |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [w3-feature-documentation](skills/w3-feature-documentation/SKILL.md) | Create and maintain a product feature catalogue, user stories, and acceptance criteria.         |
+| [w3-git-github](skills/w3-git-github/SKILL.md)                       | Apply shared Git and GitHub practices for tracked delivery, issues, pull requests, and reviews. |
+| [w3-skill-improvement](skills/w3-skill-improvement/SKILL.md)         | Propose actionable improvements to W3 Frame skills as GitHub issues.                            |
 
 ## Install in a project
 
@@ -59,6 +59,8 @@ npx skills remove feature-documentation -g
 Review the removal prompt, especially if another source also provides a skill with the old name. If you copied the old folder manually, remove that copy manually instead. Restart the agent or start a new session after the change.
 
 ## Maintaining this collection
+
+Install the development dependency with `npm ci`. Run `npm run format` to format supported files and `npm run format:check` to check them without changes. CI runs the check on pushes and pull requests.
 
 Prefix every skill name with `w3-` and add it under `skills/<skill-name>/` with a `SKILL.md` containing the matching YAML `name` and a `description`. For task-oriented skills, add a brief instruction to use `w3-skill-improvement` when available if using the skill reveals a concrete improvement, and to report the idea locally otherwise. Keep supporting material in the same folder so installations remain self-contained. Changes to shared guidance affect future installations; consumers should update their installed copy deliberately.
 

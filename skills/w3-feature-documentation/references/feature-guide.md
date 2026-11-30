@@ -72,9 +72,9 @@ Intended product capabilities and their current assessment.
 
 ### Task management
 
-| ID              | Feature                                               | Intended scope      | Status       |
-| --------------- | ----------------------------------------------------- | ------------------- | ------------ |
-| `FEAT-TASK-001` | [Create a task](tasks.md#feat-task-001-create-a-task) | MVP execution scope | 📝 Draft |
+| ID              | Feature                                               | Intended scope      | Status                             |
+| --------------- | ----------------------------------------------------- | ------------------- | ---------------------------------- |
+| `FEAT-TASK-001` | [Create a task](tasks.md#feat-task-001-create-a-task) | MVP execution scope | 📝 Draft                           |
 | `FEAT-TASK-002` | [Assign a task](tasks.md#feat-task-002-assign-a-task) | MVP execution scope | 1 🧪 Validation · 1 🚧 In Progress |
 ```
 
@@ -90,12 +90,12 @@ Define the concepts, relationships, boundaries, and rules shared by multiple fea
 
 List each story with these columns; when a feature has multiple stories, use one row per story:
 
-| Column         | Meaning                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| User story     | Stable story ID, linked to its story section.                        |
-| Feature        | Short capability title; use the same title for the default story.    |
-| Actor          | Person or external system seeking the outcome.                       |
-| Intended scope | Intended release or explicit proposed/undecided scope.               |
+| Column         | Meaning                                                                      |
+| -------------- | ---------------------------------------------------------------------------- |
+| User story     | Stable story ID, linked to its story section.                                |
+| Feature        | Short capability title; use the same title for the default story.            |
+| Actor          | Person or external system seeking the outcome.                               |
+| Intended scope | Intended release or explicit proposed/undecided scope.                       |
 | Status         | Story state under the contract below; not a substitute for coverage details. |
 
 ### Test coverage overview
@@ -117,19 +117,19 @@ A task is work belonging to a project. Tasks may be organized without being dupl
 
 ## Status overview
 
-| User story  | Feature       | Actor          | Intended scope      | Status       |
-| ----------- | ------------- | -------------- | ------------------- | ------------ |
-| [US-TASK-001](#us-task-001-create-a-task) | Create a task | Project member | MVP execution scope | 📝 Draft |
-| [US-TASK-002-01](#us-task-002-01-assign-a-task-to-a-member) | Assign a task | Project member | MVP execution scope | 🧪 Validation |
-| [US-TASK-002-02](#us-task-002-02-assign-a-task-to-a-team) | Assign a task | Project member | MVP execution scope | 🚧 In Progress |
+| User story                                                  | Feature       | Actor          | Intended scope      | Status         |
+| ----------------------------------------------------------- | ------------- | -------------- | ------------------- | -------------- |
+| [US-TASK-001](#us-task-001-create-a-task)                   | Create a task | Project member | MVP execution scope | 📝 Draft       |
+| [US-TASK-002-01](#us-task-002-01-assign-a-task-to-a-member) | Assign a task | Project member | MVP execution scope | 🧪 Validation  |
+| [US-TASK-002-02](#us-task-002-02-assign-a-task-to-a-team)   | Assign a task | Project member | MVP execution scope | 🚧 In Progress |
 
 ## Test coverage overview
 
-| User story  | Main journey | Criteria coverage | Gaps         |
-| ----------- | ------------ | ----------------- | ------------ |
-| US-TASK-001 | Not assessed | Not assessed      | Not assessed |
-| US-TASK-002-01 | Not assessed | Not assessed | Not assessed |
-| US-TASK-002-02 | Not assessed | Not assessed | Not assessed |
+| User story     | Main journey | Criteria coverage | Gaps         |
+| -------------- | ------------ | ----------------- | ------------ |
+| US-TASK-001    | Not assessed | Not assessed      | Not assessed |
+| US-TASK-002-01 | Not assessed | Not assessed      | Not assessed |
+| US-TASK-002-02 | Not assessed | Not assessed      | Not assessed |
 
 ## Features
 
@@ -201,13 +201,13 @@ Write each criterion as one cohesive observable outcome or independently verifia
 
 These are defaults for new catalogues; preserve an existing project's status conventions when adopting this guide. The module overview is authoritative for each story's status; the catalogue mirrors it for navigation.
 
-| Story status | Meaning |
-| --- | --- |
-| 📝 Draft | Material target behavior or its acceptance contract is still being defined. |
+| Story status   | Meaning                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 📝 Draft       | Material target behavior or its acceptance contract is still being defined.                                                                                         |
 | 🚧 In Progress | The story is defined and at least one applicable criterion is incomplete or unverified. This label alone does not establish that active implementation has started. |
-| 🧪 Validation | All applicable criteria have been verified as implemented; human product review is pending. |
-| ✅ Done | All applicable criteria have been verified as implemented and human product review passed. |
-| 🔗 Reference | Another linked story owns the detailed behavior and validation. |
+| 🧪 Validation  | All applicable criteria have been verified as implemented; human product review is pending.                                                                         |
+| ✅ Done        | All applicable criteria have been verified as implemented and human product review passed.                                                                          |
+| 🔗 Reference   | Another linked story owns the detailed behavior and validation.                                                                                                     |
 
 Draft takes precedence while material behavior or the acceptance contract is being defined, regardless of unchecked criteria. An empty or provisional criterion list cannot establish that all criteria are implemented. Once the contract is defined, use In Progress if any applicable criterion is incomplete or unverified; explain the evidence state where useful. Move to Validation only after all applicable criteria are verified, and to Done only after human product review passes. Record that review and its scope using the project's established convention. A closed issue, merged PR, passing CI, or checked criteria alone do not prove acceptance. A reference story links its canonical owner; do not duplicate criteria or imply that its behavior has been validated.
 
