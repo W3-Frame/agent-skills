@@ -1,14 +1,29 @@
 # W3 Frame Agent Skills
 
-Reusable instructions for AI coding agents. Each skill is a folder containing a `SKILL.md` and any resources it needs. The skills are designed to work across repositories without embedding a particular project's product decisions.
+Reusable tools for AI agents across projects, including skills, guides, and templates. Each skill is a folder containing a `SKILL.md` and its bundled resources. These tools avoid repeating guidance without embedding a particular project's product decisions.
 
 ## Available skills
 
-| Skill                                                                | Purpose                                                                                         |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [w3-feature-documentation](skills/w3-feature-documentation/SKILL.md) | Create and maintain a product feature catalogue, user stories, and acceptance criteria.         |
-| [w3-git-github](skills/w3-git-github/SKILL.md)                       | Apply shared Git and GitHub practices for tracked delivery, issues, pull requests, and reviews. |
-| [w3-skill-improvement](skills/w3-skill-improvement/SKILL.md)         | Propose actionable improvements to W3 Frame skills as GitHub issues.                            |
+| Skill                                                                      | Purpose                                                                                                 |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [w3-documentation-management](skills/w3-documentation-management/SKILL.md) | Propose a tailored documentation setup for user approval and guide ongoing documentation and decisions. |
+| [w3-feature-documentation](skills/w3-feature-documentation/SKILL.md)       | Create and maintain a product feature catalogue, user stories, and acceptance criteria.                 |
+| [w3-git-github](skills/w3-git-github/SKILL.md)                             | Apply shared Git and GitHub practices for tracked delivery, issues, pull requests, and reviews.         |
+| [w3-skill-improvement](skills/w3-skill-improvement/SKILL.md)               | Propose actionable improvements to W3 Frame skills as GitHub issues.                                    |
+
+The documentation management skill bundles a [setup and maintenance guide](skills/w3-documentation-management/references/documentation-guide.md), a [setup proposal template](skills/w3-documentation-management/templates/setup-proposal.md), and an adaptable [ADR template](skills/w3-documentation-management/templates/adr.md). The feature documentation skill separately owns its product-story guidance.
+
+## Documentation setup
+
+Install the standalone skill in the target project:
+
+```sh
+npx skills add W3-Frame/agent-skills --skill w3-documentation-management
+```
+
+Alternatively, copy the entire `skills/w3-documentation-management` directory, including `references` and `templates`, to your agent's skill directory. For Codex, use `.agents/skills/w3-documentation-management/` in the project or `~/.agents/skills/w3-documentation-management/` for personal use. Start a new session or restart the agent if needed.
+
+Explicitly invoke `w3-documentation-management` using your agent's syntax (for example, `$w3-documentation-management` in Codex) and describe the setup you need. The skill presents a tailored proposal and waits for your approval before applying setup changes. Installation alone does not guarantee discovery or automatic invocation; availability depends on the agent and session.
 
 ## Install in a project
 
