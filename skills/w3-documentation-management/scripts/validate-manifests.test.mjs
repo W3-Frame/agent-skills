@@ -1,4 +1,6 @@
 import { test } from "node:test";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import {
   mkdtempSync,
@@ -73,4 +75,22 @@ test("rejects references outside the repository including symlinks", () =>
 test("reports no manifests without claiming any coverage", () =>
   fixture((root) => {
     assert.deepEqual(validate(root), { count: 0, errors: [] });
+  }));
+
+test("CLI reports errors for invalid input", () =>
+  fixture((root) => {
+    put(
+      root,
+      "docs/features/accounts.paths.yaml",
+      "source_paths: [missing]\nevidence_paths: []\n",
+    );
+    const cli = fileURLToPath(
+      new URL("./validate-manifests.mjs", import.meta.url),
+    );
+    const result = spawnSync(process.execPath, [cli, root], {
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /Checked 1 manifest/);
+    assert.match(result.stderr, /path does not exist/);
   }));

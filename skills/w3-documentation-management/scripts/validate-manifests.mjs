@@ -90,7 +90,7 @@ export function validate(root) {
 
 if (
   process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
 ) {
   try {
     const { count, errors } = validate(path.resolve(process.argv[2] || "."));
