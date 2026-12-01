@@ -47,7 +47,7 @@ The catalogue is a navigation and tracking overview. The module file owns the de
 - **Module / Scope:** link to the module file and summarize its domain or feature count. A count is not a completion measure.
 - **ID / Feature:** show the feature ID and link the feature title to its definition in the module file.
 - **Intended scope:** state the project's intended release or mark it proposed or undecided. Scope is separate from progress.
-- **Status:** mirror the single story status for a one-story feature. For multiple stories, show the distribution (for example, `1 Done · 1 Validation · 1 In Progress`), not an unexplained aggregate. The module overview owns each individual story status. Keep both views consistent when status or feature membership changes; counts alone do not establish completion or review across stories.
+- **Status:** mirror the single story status for a one-story feature. For multiple stories, show the distribution (for example, `1 ✅ Done · 1 🧪 Validation · 1 🚧 In Progress`), not an unexplained aggregate. The module overview owns each individual story status. Keep both views consistent when status or feature membership changes; counts alone do not establish completion or review across stories.
 
 Example catalogue structure and rows:
 
@@ -199,25 +199,25 @@ Write each criterion as one cohesive observable outcome or independently verifia
 
 ## Story status and evidence
 
-These are defaults for new catalogues; preserve an existing project's status conventions when adopting this guide. The module overview is authoritative for each story's status; the catalogue mirrors it for navigation.
+Use the icon and text together for these default story statuses in new catalogues; the text preserves meaning when icons are unavailable. Preserve an existing project's status conventions when adopting this guide. The module overview is authoritative for each story's status; the catalogue mirrors it for navigation.
 
-| Story status | Meaning                                                                                                                               |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Draft        | Behavior or acceptance criteria are being defined.                                                                                    |
-| To do        | Sufficiently defined and accepted for work; implementation has not started.                                                           |
-| In Progress  | Implementation or verification is underway or incomplete.                                                                             |
-| Validation   | Implementation verification is complete; required human review is ready or underway.                                                  |
-| Awaiting     | Progress or review waits for a specific external action, decision, or dependency. Record what is awaited and the prior or next state. |
-| Done         | Applicable criteria are verified and required human acceptance is recorded.                                                           |
-| Abandoned    | The authorized decision-maker decided not to pursue the story; retain the reason and history.                                         |
-| Reference    | Another linked story owns the detailed behavior and validation.                                                                       |
+| Story status   | Meaning                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 📝 Draft       | Behavior or acceptance criteria are being defined.                                                                                    |
+| 📋 To do       | Sufficiently defined and accepted for work; implementation has not started.                                                           |
+| 🚧 In Progress | Implementation or verification is underway or incomplete.                                                                             |
+| 🧪 Validation  | Implementation verification is complete; required human review is ready or underway.                                                  |
+| ⏳ Awaiting    | Progress or review waits for a specific external action, decision, or dependency. Record what is awaited and the prior or next state. |
+| ✅ Done        | Applicable criteria are verified and required human acceptance is recorded.                                                           |
+| 🚫 Abandoned   | The authorized decision-maker decided not to pursue the story; retain the reason and history.                                         |
+| 🔗 Reference   | Another linked story owns the detailed behavior and validation.                                                                       |
 
 Do not infer a status from unchecked criteria or an absent test. When the correct status is unknown, record it as unassessed instead of inventing progress. Move to Validation only after applicable criteria are verified and to Done after required human review. A closed issue, merged PR, passing CI, or checked criteria alone do not prove acceptance. A reference story links its canonical owner without duplicating criteria or implying validation.
 
 - `[x]` means current code, observed runtime behavior, or appropriate test evidence has been examined and confirms implementation of that criterion. It does not independently record product acceptance.
 - `[ ]` means incomplete or unverified. Unverified does not mean absent; a checkbox alone does not establish that work has started.
 
-For a default new catalogue, explicitly label evidence **Not assessed** when it has not been examined; it is an evidence qualifier, not a verified delivery status. Record explicitly abandoned scope as **Abandoned**, with its decision linked where available; it is not proof of delivery. Do not infer either from an unchecked box. When progress is unknown, record status and evidence as unassessed rather than guessing.
+For a default new catalogue, explicitly label evidence **Not assessed** when it has not been examined; it is an evidence qualifier, not a verified delivery status. Record explicitly abandoned scope as **🚫 Abandoned**, with its decision linked where available; it is not proof of delivery. Do not infer either from an unchecked box. When progress is unknown, record status and evidence as unassessed rather than guessing.
 
 When behavior changes, identify affected criteria and prior product review. Mark affected criteria unverified until evidence is examined again, update the story status, and request renewed human review for the affected behavior before claiming acceptance. Retain unaffected verified evidence where its scope remains valid. A purely editorial change does not refresh a behavior-review date or imply a new product review. If dates are recorded, distinguish a document edit date from a behavior-review date.
 

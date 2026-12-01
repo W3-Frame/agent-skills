@@ -19,6 +19,10 @@ Use the same locations for the same kinds of information. Start with a root `REA
 
 A feature has one canonical owner, regardless of module layout. Additional files should explain distinct material and be linked, not duplicate stories or criteria. Use `w3-feature-documentation` or the established project convention for product story content. Do not migrate identifiers or paths without approval.
 
+## Story status labels
+
+Use the following icon and text together in new catalogues: 📝 Draft, 📋 To do, 🚧 In Progress, 🧪 Validation, ⏳ Awaiting, ✅ Done, 🚫 Abandoned, and 🔗 Reference. The feature-documentation guide defines their meaning; the text remains readable when icons are unavailable. Preserve existing statuses and identifiers until an approved migration.
+
 ## Evidence paths
 
 When documenting an existing implementation, place `<module>.paths.yaml` beside `<module>.md`, or `implementation-paths.yaml` beside the module directory's `README.md`. A purely proposed feature needs no manifest. Each manifest is a YAML mapping with exactly two required lists, `source_paths` and `evidence_paths`, containing repository-root-relative file or directory paths. Empty lists mean no paths are recorded: they do not establish absence of code or tests. Explain unassessed evidence and meaningful gaps in the module document. Keep product stories, criteria, test outcomes and human acceptance in their respective owners, not the manifest.

@@ -12,6 +12,6 @@ These fictional scenarios illustrate the standard. Inspect the actual project, i
 
 ## Status mapping during adoption
 
-A mapping is a proposal, not evidence that a story meets its target definition. A previously unassessed status has no automatic mapping: leave status and evidence unassessed until examined. Map a prior `Awaiting validation` to `Validation` only when implementation verification is complete and human review is pending. `Awaiting` identifies a specific external action, decision or dependency; record its reason and the state to return to. A behavior change may require renewed implementation verification and human review.
+A mapping is a proposal, not evidence that a story meets its target definition. A previously unassessed status has no automatic mapping: leave status and evidence unassessed until examined. Map a prior `Awaiting validation` to `🧪 Validation` only when implementation verification is complete and human review is pending. `⏳ Awaiting` identifies a specific external action, decision or dependency; record its reason and the state to return to. A behavior change may require renewed implementation verification and human review.
 
 Present the exact current and target owners, paths, status mappings, links, identifiers, local controls and migration risks for approval before applying changes.
