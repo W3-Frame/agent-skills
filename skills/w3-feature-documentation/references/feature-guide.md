@@ -21,7 +21,7 @@ docs/features/
 └── <module>.md        # One file for each additional module
 ```
 
-The catalogue lists each module and feature, its intended scope and state, and links to its definition. A module file contains the shared product model, status and test coverage overviews, followed by its features and stories. Submodules are groupings within a module, not additional required files.
+A module may instead use `docs/features/<module>/README.md` when focused companion files are useful. Prefer a single module file when it suffices. The catalogue lists each module and feature, its intended scope and state, and links to its definition. A module file contains the shared product model, status and test coverage overviews, followed by its features and stories. Submodules are groupings within a module, not additional required files.
 
 In the catalogue, use a module table (`Module | Scope`) followed by feature tables (`ID | Feature | Intended scope | Status`). Link each module and feature to its definition in the corresponding module file. Label proposed and undecided scope explicitly.
 
@@ -47,7 +47,7 @@ The catalogue is a navigation and tracking overview. The module file owns the de
 - **Module / Scope:** link to the module file and summarize its domain or feature count. A count is not a completion measure.
 - **ID / Feature:** show the feature ID and link the feature title to its definition in the module file.
 - **Intended scope:** state the project's intended release or mark it proposed or undecided. Scope is separate from progress.
-- **Status:** mirror the single story status for a one-story feature. For multiple stories, show the distribution (for example, `1 Done · 1 Validation · 1 In Progress`), not an unexplained aggregate. The module overview owns each individual story status. Keep both views consistent when status or feature membership changes; counts alone do not establish completion or review across stories.
+- **Status:** mirror the single story status for a one-story feature. For multiple stories, show the distribution (for example, `1 ✅ Done · 1 🧪 Validation · 1 🚧 In Progress`), not an unexplained aggregate. The module overview owns each individual story status. Keep both views consistent when status or feature membership changes; counts alone do not establish completion or review across stories.
 
 Example catalogue structure and rows:
 
@@ -199,22 +199,25 @@ Write each criterion as one cohesive observable outcome or independently verifia
 
 ## Story status and evidence
 
-These are defaults for new catalogues; preserve an existing project's status conventions when adopting this guide. The module overview is authoritative for each story's status; the catalogue mirrors it for navigation.
+Use the icon and text together for these default story statuses in new catalogues; the text preserves meaning when icons are unavailable. Preserve an existing project's status conventions when adopting this guide. The module overview is authoritative for each story's status; the catalogue mirrors it for navigation.
 
-| Story status   | Meaning                                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 📝 Draft       | Material target behavior or its acceptance contract is still being defined.                                                                                         |
-| 🚧 In Progress | The story is defined and at least one applicable criterion is incomplete or unverified. This label alone does not establish that active implementation has started. |
-| 🧪 Validation  | All applicable criteria have been verified as implemented; human product review is pending.                                                                         |
-| ✅ Done        | All applicable criteria have been verified as implemented and human product review passed.                                                                          |
-| 🔗 Reference   | Another linked story owns the detailed behavior and validation.                                                                                                     |
+| Story status   | Meaning                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 📝 Draft       | Behavior or acceptance criteria are being defined.                                                                                    |
+| 📋 To do       | Sufficiently defined and accepted for work; implementation has not started.                                                           |
+| 🚧 In Progress | Implementation or verification is underway or incomplete.                                                                             |
+| 🧪 Validation  | Implementation verification is complete; required human review is ready or underway.                                                  |
+| ⏳ Awaiting    | Progress or review waits for a specific external action, decision, or dependency. Record what is awaited and the prior or next state. |
+| ✅ Done        | Applicable criteria are verified and required human acceptance is recorded.                                                           |
+| 🚫 Abandoned   | The authorized decision-maker decided not to pursue the story; retain the reason and history.                                         |
+| 🔗 Reference   | Another linked story owns the detailed behavior and validation.                                                                       |
 
-Draft takes precedence while material behavior or the acceptance contract is being defined, regardless of unchecked criteria. An empty or provisional criterion list cannot establish that all criteria are implemented. Once the contract is defined, use In Progress if any applicable criterion is incomplete or unverified; explain the evidence state where useful. Move to Validation only after all applicable criteria are verified, and to Done only after human product review passes. Record that review and its scope using the project's established convention. A closed issue, merged PR, passing CI, or checked criteria alone do not prove acceptance. A reference story links its canonical owner; do not duplicate criteria or imply that its behavior has been validated.
+Do not infer a status from unchecked criteria or an absent test. When the correct status is unknown, record it as unassessed instead of inventing progress. Move to Validation only after applicable criteria are verified and to Done after required human review. A closed issue, merged PR, passing CI, or checked criteria alone do not prove acceptance. A reference story links its canonical owner without duplicating criteria or implying validation.
 
 - `[x]` means current code, observed runtime behavior, or appropriate test evidence has been examined and confirms implementation of that criterion. It does not independently record product acceptance.
 - `[ ]` means incomplete or unverified. Unverified does not mean absent; a checkbox alone does not establish that work has started.
 
-For a default new catalogue, explicitly label evidence **Not assessed** when it has not been examined; it is an evidence qualifier, not a verified delivery status. Record explicitly abandoned scope as **Abandoned**, with its decision linked where available; it is a scope disposition, not proof of delivery. Do not infer either from an unchecked box. If a story is defined but evidence is unassessed, its status is In Progress with that qualifier.
+For a default new catalogue, explicitly label evidence **Not assessed** when it has not been examined; it is an evidence qualifier, not a verified delivery status. Record explicitly abandoned scope as **🚫 Abandoned**, with its decision linked where available; it is not proof of delivery. Do not infer either from an unchecked box. When progress is unknown, record status and evidence as unassessed rather than guessing.
 
 When behavior changes, identify affected criteria and prior product review. Mark affected criteria unverified until evidence is examined again, update the story status, and request renewed human review for the affected behavior before claiming acceptance. Retain unaffected verified evidence where its scope remains valid. A purely editorial change does not refresh a behavior-review date or imply a new product review. If dates are recorded, distinguish a document edit date from a behavior-review date.
 
@@ -226,6 +229,6 @@ Choose proof appropriate to the rule, responsible boundary, and material failure
 
 ## Separate product facts and ownership
 
-Intended scope, specification, story status, current access, and coverage answer different questions. For example, a planned task assignment feature can have a defined specification and an In Progress story with unassessed criteria, while current access and test coverage are also **Not assessed**. It may be documented before an interface or API exists. A planned release does not establish accessibility, implementation, acceptance, or coverage. To claim current access, inspect applicable entry points, permissions, and meaningful actions for the actors concerned; otherwise say access has not been assessed. Do not infer any of these dimensions from another.
+Intended scope, specification, story status, current access, and coverage answer different questions. For example, a planned task assignment feature can have a defined specification and an unassessed story status and criteria, while current access and test coverage are also **Not assessed**. It may be documented before an interface or API exists. A planned release does not establish accessibility, implementation, acceptance, or coverage. To claim current access, inspect applicable entry points, permissions, and meaningful actions for the actors concerned; otherwise say access has not been assessed. Do not infer any of these dimensions from another.
 
 By default, the module document owns current product stories, criteria, and story statuses; the feature catalogue links to them and summarizes feature membership and status. Update both when membership or story status changes. Product decision records own decisions; issues, pull requests, and Git own delivery tracking and history. Link the relevant owners instead of copying requirements or creating parallel archives. Follow existing repository ownership and structure where present; this default is not permission to overwrite or reorganize established documentation.

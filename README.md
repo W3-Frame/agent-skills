@@ -1,14 +1,29 @@
 # W3 Frame Agent Skills
 
-Reusable instructions for AI coding agents. Each skill is a folder containing a `SKILL.md` and any resources it needs. The skills are designed to work across repositories without embedding a particular project's product decisions.
+Reusable tools for AI agents across projects, including skills, guides, and templates. Each skill is a folder containing a `SKILL.md` and its bundled resources. These tools avoid repeating guidance without embedding a particular project's product decisions.
 
 ## Available skills
 
-| Skill                                                                | Purpose                                                                                         |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [w3-feature-documentation](skills/w3-feature-documentation/SKILL.md) | Create and maintain a product feature catalogue, user stories, and acceptance criteria.         |
-| [w3-git-github](skills/w3-git-github/SKILL.md)                       | Apply shared Git and GitHub practices for tracked delivery, issues, pull requests, and reviews. |
-| [w3-skill-improvement](skills/w3-skill-improvement/SKILL.md)         | Propose actionable improvements to W3 Frame skills as GitHub issues.                            |
+| Skill                                                                      | Purpose                                                                                                 |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [w3-documentation-management](skills/w3-documentation-management/SKILL.md) | Propose a tailored documentation setup for user approval and guide ongoing documentation and decisions. |
+| [w3-feature-documentation](skills/w3-feature-documentation/SKILL.md)       | Create and maintain a product feature catalogue, user stories, and acceptance criteria.                 |
+| [w3-git-github](skills/w3-git-github/SKILL.md)                             | Apply shared Git and GitHub practices for tracked delivery, issues, pull requests, and reviews.         |
+| [w3-skill-improvement](skills/w3-skill-improvement/SKILL.md)               | Propose actionable improvements to W3 Frame skills as GitHub issues.                                    |
+
+The documentation management skill bundles a [shared documentation standard](skills/w3-documentation-management/references/standard.md), an optional [manifest validator](skills/w3-documentation-management/scripts/README.md), a [setup and maintenance guide](skills/w3-documentation-management/references/documentation-guide.md), a [setup proposal template](skills/w3-documentation-management/templates/setup-proposal.md), and an adaptable [ADR template](skills/w3-documentation-management/templates/adr.md). The feature documentation skill separately owns its product-story guidance.
+
+## Documentation setup
+
+Install the standalone skill in the target project:
+
+```sh
+npx skills add W3-Frame/agent-skills --skill w3-documentation-management
+```
+
+Alternatively, copy the entire `skills/w3-documentation-management` directory, including `references`, `templates`, and `scripts`, to your agent's skill directory. For Codex, use `.agents/skills/w3-documentation-management/` in the project or `~/.agents/skills/w3-documentation-management/` for personal use. Start a new session or restart the agent if needed.
+
+Explicitly invoke `w3-documentation-management` using your agent's syntax (for example, `$w3-documentation-management` in Codex) and describe the setup you need. The skill presents a tailored proposal and waits for your approval before applying setup changes. Installation alone does not guarantee discovery or automatic invocation; availability depends on the agent and session.
 
 ## Install in a project
 
@@ -18,7 +33,7 @@ Run from the root of the repository where you want to use the skill, with Node.j
 npx skills add W3-Frame/agent-skills --skill w3-feature-documentation
 ```
 
-Choose your agent when prompted. Installation is project-scoped by default; use `-g` to install for your user instead. The repository is private, so your Git client must have access to W3-Frame/agent-skills. Review the CLI's proposed changes before confirming. See the [skills CLI documentation](https://github.com/vercel-labs/skills#readme) for agent selection, updates, and other options.
+Choose your agent when prompted. Installation is project-scoped by default; use `-g` to install for your user instead. Review the CLI's proposed changes before confirming. See the [skills CLI documentation](https://github.com/vercel-labs/skills#readme) for agent selection, updates, and other options.
 
 Alternatively, copy the entire `skills/w3-feature-documentation` folder into the skill directory used by your agent. For Codex, use `.agents/skills/w3-feature-documentation/` in the target project or `~/.agents/skills/w3-feature-documentation/` for personal use. Copy the `references` folder as well. Restart the agent or start a new session if needed for discovery.
 
@@ -63,5 +78,3 @@ Review the removal prompt, especially if another source also provides a skill wi
 Install the development dependency with `npm ci`. Run `npm run format` to format supported files and `npm run format:check` to check them without changes. CI runs the check on pushes and pull requests.
 
 Prefix every skill name with `w3-` and add it under `skills/<skill-name>/` with a `SKILL.md` containing the matching YAML `name` and a `description`. For task-oriented skills, add a brief instruction to use `w3-skill-improvement` when available if using the skill reveals a concrete improvement, and to report the idea locally otherwise. Keep supporting material in the same folder so installations remain self-contained. Changes to shared guidance affect future installations; consumers should update their installed copy deliberately.
-
-The feature guide is based on [Tandem's feature documentation guide](https://github.com/hermannleboss/Tandem/blob/develop/docs/features/GUIDE.md); access to that source requires permission. This repository maintains its own copy so the skill works independently of Tandem.

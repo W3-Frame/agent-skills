@@ -1,0 +1,11 @@
+{
+  "name": "w3-documentation-manifest-validator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test validate-manifests.test.mjs"
+  },
+  "dependencies": {
+    "yaml": "2.8.2"
+  }
+}
