@@ -36,6 +36,8 @@ The bundled [validator and setup instructions](../scripts/README.md) check manif
 
 Use [the ADR template](../templates/adr.md) with `Proposed`, `Accepted`, `Superseded`, and `Deprecated` statuses. Add a record to the index; record acceptance only with evidence of authorized approval. Keep each decision's historical meaning. For partial replacement, identify the exact decision replaced and retain the remaining decisions; respect existing project labels without imposing a new partial-status system. See the [guide](documentation-guide.md) for when ADRs are recommended.
 
+See [adoption examples](adoption-examples.md) for project comparisons and status mapping limits.
+
 ## Adopting this standard
 
 Inspect only the requested scope. Show current and target owners, each proposed create/move/change, instruction text, incoming links, identifiers, local automation, validation and risks in the [proposal](../templates/setup-proposal.md). Ask for approval before applying setup or migration changes. Retain stronger local controls, accepted decisions and unrelated content. Never invent historical ADR context; leave unverified migration details unresolved. Install relevant shared W3 skills as needed; local skills may add project-specific rules. Installation does not prove automatic discovery or invocation.
