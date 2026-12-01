@@ -11,7 +11,7 @@ Reusable tools for AI agents across projects, including skills, guides, and temp
 | [w3-git-github](skills/w3-git-github/SKILL.md)                             | Apply shared Git and GitHub practices for tracked delivery, issues, pull requests, and reviews.         |
 | [w3-skill-improvement](skills/w3-skill-improvement/SKILL.md)               | Propose actionable improvements to W3 Frame skills as GitHub issues.                                    |
 
-The documentation management skill bundles a [setup and maintenance guide](skills/w3-documentation-management/references/documentation-guide.md), a [setup proposal template](skills/w3-documentation-management/templates/setup-proposal.md), and an adaptable [ADR template](skills/w3-documentation-management/templates/adr.md). The feature documentation skill separately owns its product-story guidance.
+The documentation management skill bundles a [shared documentation standard](skills/w3-documentation-management/references/standard.md), an optional [manifest validator](skills/w3-documentation-management/scripts/README.md), a [setup and maintenance guide](skills/w3-documentation-management/references/documentation-guide.md), a [setup proposal template](skills/w3-documentation-management/templates/setup-proposal.md), and an adaptable [ADR template](skills/w3-documentation-management/templates/adr.md). The feature documentation skill separately owns its product-story guidance.
 
 ## Documentation setup
 
@@ -21,7 +21,7 @@ Install the standalone skill in the target project:
 npx skills add W3-Frame/agent-skills --skill w3-documentation-management
 ```
 
-Alternatively, copy the entire `skills/w3-documentation-management` directory, including `references` and `templates`, to your agent's skill directory. For Codex, use `.agents/skills/w3-documentation-management/` in the project or `~/.agents/skills/w3-documentation-management/` for personal use. Start a new session or restart the agent if needed.
+Alternatively, copy the entire `skills/w3-documentation-management` directory, including `references`, `templates`, and `scripts`, to your agent's skill directory. For Codex, use `.agents/skills/w3-documentation-management/` in the project or `~/.agents/skills/w3-documentation-management/` for personal use. Start a new session or restart the agent if needed.
 
 Explicitly invoke `w3-documentation-management` using your agent's syntax (for example, `$w3-documentation-management` in Codex) and describe the setup you need. The skill presents a tailored proposal and waits for your approval before applying setup changes. Installation alone does not guarantee discovery or automatic invocation; availability depends on the agent and session.
 

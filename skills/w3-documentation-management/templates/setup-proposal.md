@@ -22,6 +22,10 @@ Adapt or omit sections to fit the request. This is a proposal for review, not ap
 
 For each agent instruction file, include the exact proposed text and explain its scope and effect here before requesting approval.
 
+## Convergence and verification
+
+[Current and target owners, migration order, incoming links and identifiers, local automation and stronger rules, risks, verification, and any unresolved conflicts. Do not apply changes until approved.]
+
 ## Assumptions and open questions
 
 [What is known, assumed, or requires a user decision.]
