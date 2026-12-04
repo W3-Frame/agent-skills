@@ -29,16 +29,20 @@ A feature is defined once regardless of access channel. If a capability is avail
 
 ## Identifiers
 
-Give each module a unique prefix. A feature uses `FEAT-<MODULE>-<FEATURE>`, with a three-digit feature number. The story ID depends on the number of stories under that feature:
+Give each module a unique prefix and each submodule a distinct prefix within its module. A feature in a submodule uses `FEAT-<MODULE>-<SUBMODULE>-<FEATURE>`; a feature without a submodule uses `FEAT-<MODULE>-<FEATURE>`. Use a three-digit feature number, unique within its full prefix. Derive story and criterion IDs from the complete feature root:
 
-| Feature                                  | Stories                            | Acceptance criteria                            |
-| ---------------------------------------- | ---------------------------------- | ---------------------------------------------- |
-| `FEAT-TASK-001` with one story           | `US-TASK-001`                      | `AC-US-TASK-001-01`, `AC-US-TASK-001-02`       |
-| `FEAT-TASK-001` with two or more stories | `US-TASK-001-01`, `US-TASK-001-02` | `AC-US-TASK-001-01-01`, `AC-US-TASK-001-02-01` |
+| Feature                                   | Stories                                    | Acceptance criteria                                    |
+| ----------------------------------------- | ------------------------------------------ | ------------------------------------------------------ |
+| `FEAT-TASK-ORG-001` with one story        | `US-TASK-ORG-001`                          | `AC-US-TASK-ORG-001-01`, `AC-US-TASK-ORG-001-02`       |
+| `FEAT-TASK-ORG-001` with multiple stories | `US-TASK-ORG-001-01`, `US-TASK-ORG-001-02` | `AC-US-TASK-ORG-001-01-01`, `AC-US-TASK-ORG-001-02-01` |
+| `FEAT-TASK-PLAN-001` in another submodule | `US-TASK-PLAN-001`                         | `AC-US-TASK-PLAN-001-01`                               |
+| `FEAT-TASK-002` without a submodule       | `US-TASK-002`                              | `AC-US-TASK-002-01`                                    |
 
-Story and criterion suffixes use two digits. When adding a second story, rename the existing `US-TASK-001` to `US-TASK-001-01` and its criteria accordingly; give the new story `US-TASK-001-02`. Update references, anchors, tests, and other consumers, and retain an old-to-new mapping for the migration. Renaming can break external links: identify and update known consumers before completing it.
+Story and criterion suffixes use two digits. When adding a second story, rename the existing `US-TASK-ORG-001` to `US-TASK-ORG-001-01` and its criteria accordingly; give the new story `US-TASK-ORG-001-02`.
 
-Otherwise keep IDs stable, assign unused numbers, and do not renumber entries after reordering or removal. Once a feature has used multiple story suffixes, retain those suffixes even if a story is later removed, so remaining references stay stable. Preserve any unmigrated criteria during a migration.
+When discussing or reorganizing a module, check whether existing IDs reflect its proposed structure and proactively suggest changes where helpful, including when features move between submodules. Respect the project's conventions and requested scope; do not apply a migration merely to match this guide or treat a discussion as authorization to change files. When an ID change is applied, search for and update known uses, including derived story and criterion IDs, catalogue entries, anchors, links, tests, and other consumers. Check for collisions and report references that cannot be verified or updated, including external references where applicable. No separate old-to-new mapping deliverable is required. Preserve requirements and any unmigrated criteria.
+
+Otherwise keep IDs stable, assign unused numbers, and do not renumber entries after reordering or removal. Once a feature has used multiple story suffixes, retain those suffixes even if a story is later removed, so remaining references stay stable.
 
 ## Feature catalogue file (`README.md`)
 
@@ -72,10 +76,10 @@ Intended product capabilities and their current assessment.
 
 ### Task management
 
-| ID              | Feature                                               | Intended scope      | Status                             |
-| --------------- | ----------------------------------------------------- | ------------------- | ---------------------------------- |
-| `FEAT-TASK-001` | [Create a task](tasks.md#feat-task-001-create-a-task) | MVP execution scope | 📝 Draft                           |
-| `FEAT-TASK-002` | [Assign a task](tasks.md#feat-task-002-assign-a-task) | MVP execution scope | 1 🧪 Validation · 1 🚧 In Progress |
+| ID                  | Feature                                                   | Intended scope      | Status                             |
+| ------------------- | --------------------------------------------------------- | ------------------- | ---------------------------------- |
+| `FEAT-TASK-ORG-001` | [Create a task](tasks.md#feat-task-org-001-create-a-task) | MVP execution scope | 📝 Draft                           |
+| `FEAT-TASK-002`     | [Assign a task](tasks.md#feat-task-002-assign-a-task)     | MVP execution scope | 1 🧪 Validation · 1 🚧 In Progress |
 ```
 
 ## Module file structure
@@ -119,21 +123,21 @@ A task is work belonging to a project. Tasks may be organized without being dupl
 
 | User story                                                  | Feature       | Actor          | Intended scope      | Status         |
 | ----------------------------------------------------------- | ------------- | -------------- | ------------------- | -------------- |
-| [US-TASK-001](#us-task-001-create-a-task)                   | Create a task | Project member | MVP execution scope | 📝 Draft       |
+| [US-TASK-ORG-001](#us-task-org-001-create-a-task)           | Create a task | Project member | MVP execution scope | 📝 Draft       |
 | [US-TASK-002-01](#us-task-002-01-assign-a-task-to-a-member) | Assign a task | Project member | MVP execution scope | 🧪 Validation  |
 | [US-TASK-002-02](#us-task-002-02-assign-a-task-to-a-team)   | Assign a task | Project member | MVP execution scope | 🚧 In Progress |
 
 ## Test coverage overview
 
-| User story     | Main journey | Criteria coverage | Gaps         |
-| -------------- | ------------ | ----------------- | ------------ |
-| US-TASK-001    | Not assessed | Not assessed      | Not assessed |
-| US-TASK-002-01 | Not assessed | Not assessed      | Not assessed |
-| US-TASK-002-02 | Not assessed | Not assessed      | Not assessed |
+| User story      | Main journey | Criteria coverage | Gaps         |
+| --------------- | ------------ | ----------------- | ------------ |
+| US-TASK-ORG-001 | Not assessed | Not assessed      | Not assessed |
+| US-TASK-002-01  | Not assessed | Not assessed      | Not assessed |
+| US-TASK-002-02  | Not assessed | Not assessed      | Not assessed |
 
 ## Features
 
-### FEAT-TASK-001 Create a task
+### FEAT-TASK-ORG-001 Create a task
 
 **Submodule:** Task organization
 
@@ -141,7 +145,7 @@ A task is work belonging to a project. Tasks may be organized without being dupl
 
 **Specification status:** Draft for review
 
-#### US-TASK-001 Create a task
+#### US-TASK-ORG-001 Create a task
 
 **As** a project member
 
@@ -153,11 +157,11 @@ A task is work belonging to a project. Tasks may be organized without being dupl
 
 ###### Main journey
 
-- [ ] `AC-US-TASK-001-01` A member can create a task in an accessible project.
+- [ ] `AC-US-TASK-ORG-001-01` A member can create a task in an accessible project.
 
 ###### Business rules and edge cases
 
-- [ ] `AC-US-TASK-001-02` A request without a task title is rejected.
+- [ ] `AC-US-TASK-ORG-001-02` A request without a task title is rejected.
 
 ### FEAT-TASK-002 Assign a task
 
@@ -191,7 +195,7 @@ Write each criterion as one cohesive observable outcome or independently verifia
 ## Create and maintain the catalogue
 
 1. Read the project's vision, decisions or ADRs, product model, scope, and open questions. Distinguish accepted decisions from proposals.
-2. Group the functional domains into modules. Identify distinct capabilities within each, using submodules only when they clarify the grouping. Do not turn UI clicks or implementation tasks into features.
+2. Group the functional domains into modules. Identify distinct capabilities within each, using submodules only when they clarify the grouping. When discussing a module, check whether its IDs reflect the proposed structure and suggest changes where helpful. Do not turn UI clicks or implementation tasks into features.
 3. Assign stable IDs and add each feature to both the catalogue and its module file. State its actor, need, expected outcome, scope, and acceptance criteria.
 4. Capture shared concepts in the module product model. Specify feature-specific behavior in its story and criteria; refer to the project's decision records for the rationale.
 5. Populate status and coverage overviews from evidence. If the evidence has not been assessed, say so; an unassessed entry does not mean tests are absent or passing.
