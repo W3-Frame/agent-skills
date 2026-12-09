@@ -9,30 +9,30 @@ Explicit user instructions and applicable repository or organization rules overr
 
 For implementation intended for delivery, follow the applicable lifecycle below. Do not require tracking for a read-only investigation, local prototype, or explicitly untracked task. Apply only the stages relevant to the requested action; do not assume authorization to merge or deploy.
 
-## Shared rules
+## 1. Shared rules
 
 - Prefer `gh` for GitHub operations. Search before creating an issue. Assign an explicitly specified owner or follow repository policy; otherwise do not invent one.
 - Write GitHub artifacts in English, using Conventional Commit titles with matching gitmoji unless a local template or special title rule says otherwise. Treat content as public by default: omit secrets, infrastructure identifiers and connection strings, using abstract placeholders.
 - Read repository and organization instructions for additional lifecycle, board, hierarchy, security and validation requirements. Apply the relevant local rules and keep their details with their local owners.
 - Read back created or updated issues and PRs to verify content, formatting and links. Independently verify native hierarchy, board membership and changed fields when applicable. After changing a parent, read back the child’s parent and both affected parents’ child lists. Verify the exact Project item and its fields separately, including for cross-repository issues. Report unavailable access and unresolved evidence.
 
-## Issue lifecycle
+## 2. Issue lifecycle
 
-### 1. Create or reuse
+### 2.1. Create or reuse
 
 Find a suitable issue before implementation; create one if needed and authorized. Use the repository template and express the problem, expected outcome, scope and observable completion criteria at the level appropriate to the work. For investigation, state the expected findings or decision; do not invent an unresolved outcome. Verify the title reflects the issue's scope.
 
 When project placement applies, inspect local guidance before choosing a native parent, board or fields. Board membership, Sprint iteration and ancestry are distinct: neither an iteration nor a date alone establishes a commitment or a parent. Consider applicable status, priority, size, iteration and actual dates. Preserve existing values without a justified change; leave uncertain values unset or unchanged, report the gap and continue independent work.
 
-### Move or split tracked work
+### 2.2. Move or split tracked work
 
 Before moving an issue, verify its agreed scope, existing native parent, descendants, links and any project placement. When all of its scope moves, reparent the issue and preserve links to its former context and its historical outcomes, dates and acceptance. When only part moves, create or reuse a bounded delivery issue under the new parent and link it to the original issue; do not move unrelated scope. Reconcile the old and new parent chains and applicable project fields, then independently read back the child's parent, both affected parent child lists and exact project items. If ownership, destination or scope is uncertain, leave the relationship unchanged and report the gap.
 
-### 2. Start implementation
+### 2.3. Start implementation
 
 Confirm that the issue still describes the agreed work and has the appropriate owner and placement. Record the actual start and update applicable project fields according to their documented meanings and available evidence. Prepare a branch and make atomic commits as described below.
 
-### 3. Deliver and maintain progress
+### 2.4. Deliver and maintain progress
 
 At a meaningful scope change, delivery or validation milestone, reassess the issue title, description, criteria, blockers and applicable project fields. Update inaccurate information and preserve meaningful history. Do not require an issue update for every commit or CI run.
 
@@ -46,7 +46,7 @@ For a parent, keep a concise summary of delivered outcomes, remaining work, bloc
 
 This impact traversal is independent of the ancestor closure assessment: an ineligible ancestor stops the closure sequence, not investigation of a demonstrated impact in another branch or higher in the hierarchy. Respect each issue's role and local propagation rules.
 
-### Report issue impacts to the user
+#### 2.4.1. Report issue impacts to the user
 
 After an impact assessment, use the following format in the user-facing response, regardless of which agent performed the work. Use the same heading, field names, table columns and status labels for consistency; write explanations in the user's language. Do not post this report as a GitHub comment unless explicitly authorized.
 
@@ -64,13 +64,13 @@ Next: <remaining action, decision, or None>
 
 Include the originating issue and each issue with a concrete impact, a proposed change or an unresolved finding. Identify cross-repository issues unambiguously. If no related issue is impacted, retain the table and record `No change` with the inspected scope; do not imply uninspected branches were checked. Distinguish an applied change and its readback from a proposal, a pending action and a possible future closure. Never present anticipated merge, validation or closure as already completed. Summarize large results only if every impacted issue remains individually identifiable. Use links for issue and PR references.
 
-### 4. Complete, abandon or reopen
+### 2.5. Complete, abandon or reopen
 
 At implementation completion, record the actual finish and applicable project fields without implying that review or acceptance has finished. Close an issue as completed only when its own scope, criteria and required validation are satisfied. Record cancellation or abandonment accurately rather than presenting it as delivery. On reopening, reconcile the issue, parent progress and applicable fields with the work still needed, preserving prior evidence.
 
-## Pull request lifecycle
+## 3. Pull request lifecycle
 
-### 1. Open
+### 3.1. Open
 
 Verify the tracking issue, target branch and intended scope. Open a draft by default unless local rules or the user say otherwise. The title and description must reflect the actual change, its boundary, relevant checks and limitations. Link the tracking issue with an appropriate closing keyword such as `Closes #N`. Write multiline Markdown through a body file.
 
@@ -82,25 +82,25 @@ Do not add a closing reference to an issue that still needs work, validation or 
 
 Read back the PR and verify each intended issue, reference, native relationship and actual closing behavior for the target branch, including cross-repository cases. Automatic closure depends on GitHub's target-branch behavior and repository settings. Do not promise automatic closure without evidence.
 
-### 2. Change scope or prepare for review
+### 3.2. Change scope or prepare for review
 
 When scope, a meaningful delivery milestone or validation changes, reassess the PR title and description against the actual diff and evidence. Reconcile the linked issue and parent progress as needed. Before requesting review, check that the current PR describes what is included, what remains, the checks actually run and their limitations. Do not require a description update for every commit.
 
-### Check PR workflows
+### 3.3. Check PR workflows
 
 Identify the checks expected from the changed paths and workflow triggers, and inspect the current PR head and its required checks together. A missing, pending, skipped, cancelled or timed-out check, API error, or a successful check on an earlier head is not proof that the current head passed. Inspect failures and report missing or unavailable evidence; distinguish CI from required human review and acceptance.
 
 When waiting is part of the authorized task, prefer a verified event-driven listener; otherwise group reads and use a polling interval adapted to observed workflow durations and repository guidance. After attaching or reconnecting a listener, read current state to avoid missed events. On a new push, reassess expected checks for the new head. Before reporting checks complete or an authorized merge, read the current head and all applicable required checks and commit statuses again. Do not wait for checks when the user did not request monitoring and the task is otherwise complete.
 
-### 3. Review
+### 3.4. Review
 
 Post findings inline on the relevant lines and put the overall summary in the review body. Explain the problem, impact and transferable principle. Use `REQUEST_CHANGES` for real bugs and `COMMENT` for observations; never automatically approve. If the intended review action is unavailable, report it and use an allowed alternative. Do not create an issue, branch or PR solely for a review.
 
-### 4. Merge, close or reopen
+### 3.5. Merge, close or reopen
 
 Merge or deploy only with required authorization. Before an authorized merge, verify the current PR head, applicable checks and required reviews or human decisions. Reassess every issue marked for closure, including parents, against its own criteria; remove a closing reference if its issue will not be complete at merge. After merge, closure without merge or reopening, verify the PR and linked issue states. Reassess the native parent chain for eligible closures; close eligible ancestors within authorized scope, record a concise completion rationale with evidence in the appropriate existing artifact, and stop the closure sequence at the first ineligible ancestor or the root. Reconcile parent progress and applicable project fields; where the target branch or settings did not close an eligible issue automatically, verify the evidence and close it when authorized. A merged PR or green CI alone does not establish product acceptance or completion of a broader issue.
 
-## Branches, commits and push
+## 4. Branches, commits and push
 
 Inspect the checkout, working tree, branch and relevant worktrees before switching. Preserve unrelated changes and a suitable existing task branch. Otherwise use `feature/<slug>` in kebab case; rename an environment-generated branch before the first commit when appropriate. Inspect the exact diff and stage only task changes. Commit each logical change as it lands, without squashing the whole task at the end. Use English Conventional Commit messages with a matching gitmoji (for example `fix: 🐛 handle null team owner`), without co-author trailers or generated attribution.
 
