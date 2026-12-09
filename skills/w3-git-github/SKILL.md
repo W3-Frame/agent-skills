@@ -32,7 +32,7 @@ Confirm that the issue still describes the agreed work and has the appropriate o
 
 At a meaningful scope change, delivery or validation milestone, reassess the issue title, description, criteria, blockers and applicable project fields. Update inaccurate information and preserve meaningful history. Do not require an issue update for every commit or CI run.
 
-For a parent, keep a concise summary of delivered outcomes, remaining work, blockers and pending validation when those change. Link relevant children and evidence. Distinguish implementation, integration, checks and human acceptance; do not check unmet criteria, treat an abandoned child as delivered, or copy the execution log into the parent. Respect each parent's role and local propagation rules.
+For a parent, keep a concise summary of delivered outcomes, remaining work, blockers and pending validation when those change. Link relevant children and evidence. Distinguish implementation, integration, checks and human acceptance; do not check unmet criteria, treat an abandoned child as delivered, or copy the execution log into the parent. Assess affected ancestors and relevant sibling branches for concrete changes in scope, dependencies, blockers or evidence, and update only where there is an actual impact. A stop in the closure sequence does not prevent reporting a concrete impact higher in the hierarchy. Respect each parent's role and local propagation rules.
 
 ### 4. Complete, abandon or reopen
 
@@ -46,7 +46,9 @@ Verify the tracking issue, target branch and intended scope. Open a draft by def
 
 If the PR covers only part of a broader issue, create or reuse a native sub-issue for the bounded work as soon as its partial scope is known. Give the child its own outcome and completion criteria, attach it to the parent and link the PR to that child. Keep the parent open until its own complete scope and required acceptance are satisfied. If native hierarchy or linking is unavailable, report the gap; do not claim it exists.
 
-If merging the PR will complete the parent issue as well as its child, assess the parent against its own full scope, other children, blockers, required evidence and human acceptance. When the merge is the only remaining condition for the parent, link both issues to the PR with a closing keyword for each (for example, `Closes #10` and `Closes #11`). Repeat the assessment for further ancestors only when each independently meets its own completion contract. Do not add an automatic closing reference for a parent that still requires work, validation or a decision after merge; link it without a closing keyword when useful and reassess it later.
+For a PR that may complete an issue and its ancestors, traverse the native parent chain from the delivery issue upward. At each open ancestor, assess its own complete scope, other children and descendants, blockers, required evidence and human acceptance. If the PR merge is the only remaining condition for that ancestor, add its own closing keyword to the PR alongside the delivery issue (for example, `Closes #10`, `Closes #11`, `Closes #12`). Continue to the next parent and stop adding closing references at the first ancestor that is not eligible or at the root. A closed or abandoned child alone is not evidence of delivery. If hierarchy or evidence cannot be verified, stop the closure assessment, report the gap and do not invent eligibility.
+
+Do not add a closing reference to an issue that still needs work, validation or a decision after merge. Link it without a closing keyword when useful and reassess it later. Before an authorized merge, repeat this assessment against current issue state and the current PR head; remove any closing references that are no longer justified.
 
 Read back the PR and verify each intended issue, reference, native relationship and actual closing behavior for the target branch, including cross-repository cases. Automatic closure depends on GitHub's target-branch behavior and repository settings. Do not promise automatic closure without evidence.
 
@@ -60,7 +62,7 @@ Post findings inline on the relevant lines and put the overall summary in the re
 
 ### 4. Merge, close or reopen
 
-Merge or deploy only with required authorization. Before an authorized merge, verify the current PR head, applicable checks and required reviews or human decisions. Reassess every issue marked for closure, including parents, against its own criteria; remove a closing reference if its issue will not be complete at merge. After merge, closure without merge or reopening, verify the PR and tracking issue states and reconcile parent progress and applicable project fields. A merged PR or green CI alone does not establish product acceptance or completion of a broader issue.
+Merge or deploy only with required authorization. Before an authorized merge, verify the current PR head, applicable checks and required reviews or human decisions. Reassess every issue marked for closure, including parents, against its own criteria; remove a closing reference if its issue will not be complete at merge. After merge, closure without merge or reopening, verify the PR and linked issue states. Reassess the native parent chain for eligible closures; close eligible ancestors within authorized scope and stop the closure sequence at the first ineligible ancestor or the root. Reconcile parent progress and applicable project fields; where the target branch or settings did not close an eligible issue automatically, verify the evidence and close it when authorized. A merged PR or green CI alone does not establish product acceptance or completion of a broader issue.
 
 ## Branches, commits and push
 
