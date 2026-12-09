@@ -40,6 +40,24 @@ For a parent, keep a concise summary of delivered outcomes, remaining work, bloc
 
 This impact traversal is independent of the ancestor closure assessment: an ineligible ancestor stops the closure sequence, not investigation of a demonstrated impact in another branch or higher in the hierarchy. Respect each issue's role and local propagation rules.
 
+### Report issue impacts to the user
+
+After an impact assessment, use the following format in the user-facing response, regardless of which agent performed the work. Use the same heading, field names, table columns and status labels for consistency; write explanations in the user's language. Do not post this report as a GitHub comment unless explicitly authorized.
+
+```markdown
+### Issue impact
+
+Scope: <starting issue, relationships inspected, and whether the assessment is complete; state any access or evidence limits>
+
+| Issue                                | Relationship                                        | Impact                                                                          | Action and status                                                         | Evidence                                                                      |
+| ------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [<repository>#<number>](<issue URL>) | <origin, ancestor, sibling, descendant, or related> | <concrete effect on scope, dependency, blocker, criteria, progress, or closure> | <Applied, Proposed, Pending, or No change: describe the action or reason> | <link to the relevant issue, PR or other evidence; identify missing evidence> |
+
+Next: <remaining action, decision, or None>
+```
+
+Include the originating issue and each issue with a concrete impact, a proposed change or an unresolved finding. Identify cross-repository issues unambiguously. If no related issue is impacted, retain the table and record `No change` with the inspected scope; do not imply uninspected branches were checked. Distinguish an applied change and its readback from a proposal, a pending action and a possible future closure. Never present anticipated merge, validation or closure as already completed. Summarize large results only if every impacted issue remains individually identifiable. Use links for issue and PR references.
+
 ### 4. Complete, abandon or reopen
 
 At implementation completion, record the actual finish and applicable project fields without implying that review or acceptance has finished. Close an issue as completed only when its own scope, criteria and required validation are satisfied. Record cancellation or abandonment accurately rather than presenting it as delivery. On reopening, reconcile the issue, parent progress and applicable fields with the work still needed, preserving prior evidence.
