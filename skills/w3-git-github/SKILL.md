@@ -46,7 +46,9 @@ Verify the tracking issue, target branch and intended scope. Open a draft by def
 
 If the PR covers only part of a broader issue, create or reuse a native sub-issue for the bounded work as soon as its partial scope is known. Give the child its own outcome and completion criteria, attach it to the parent and link the PR to that child. Keep the parent open until its own complete scope and required acceptance are satisfied. If native hierarchy or linking is unavailable, report the gap; do not claim it exists.
 
-Read back the PR and verify the intended issue, reference, native relationship and actual closing behavior for the target branch, including cross-repository cases. Do not promise automatic closure without evidence.
+If merging the PR will complete the parent issue as well as its child, assess the parent against its own full scope, other children, blockers, required evidence and human acceptance. When the merge is the only remaining condition for the parent, link both issues to the PR with a closing keyword for each (for example, `Closes #10` and `Closes #11`). Repeat the assessment for further ancestors only when each independently meets its own completion contract. Do not add an automatic closing reference for a parent that still requires work, validation or a decision after merge; link it without a closing keyword when useful and reassess it later.
+
+Read back the PR and verify each intended issue, reference, native relationship and actual closing behavior for the target branch, including cross-repository cases. Automatic closure depends on GitHub's target-branch behavior and repository settings. Do not promise automatic closure without evidence.
 
 ### 2. Change scope or prepare for review
 
@@ -58,7 +60,7 @@ Post findings inline on the relevant lines and put the overall summary in the re
 
 ### 4. Merge, close or reopen
 
-Merge or deploy only with required authorization. Before an authorized merge, verify the current PR head, applicable checks and required reviews or human decisions. After merge, closure without merge or reopening, verify the PR and tracking issue states and reconcile parent progress and applicable project fields. A merged PR or green CI alone does not establish product acceptance or completion of a broader issue.
+Merge or deploy only with required authorization. Before an authorized merge, verify the current PR head, applicable checks and required reviews or human decisions. Reassess every issue marked for closure, including parents, against its own criteria; remove a closing reference if its issue will not be complete at merge. After merge, closure without merge or reopening, verify the PR and tracking issue states and reconcile parent progress and applicable project fields. A merged PR or green CI alone does not establish product acceptance or completion of a broader issue.
 
 ## Branches, commits and push
 
