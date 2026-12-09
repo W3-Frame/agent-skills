@@ -13,6 +13,16 @@ Reusable tools for AI agents across projects, including skills, guides, and temp
 
 The documentation management skill bundles a [shared documentation standard](skills/w3-documentation-management/references/standard.md), an optional [manifest validator](skills/w3-documentation-management/scripts/README.md), a [setup and maintenance guide](skills/w3-documentation-management/references/documentation-guide.md), a [setup proposal template](skills/w3-documentation-management/templates/setup-proposal.md), and an adaptable [ADR template](skills/w3-documentation-management/templates/adr.md). The feature documentation skill separately owns its product-story guidance.
 
+## Install all skills globally
+
+Install the complete W3 Frame collection for your user, then choose the agents you use when prompted:
+
+```sh
+npx skills add W3-Frame/agent-skills --skill '*' --global
+```
+
+Start a new agent session if needed. Installation does not guarantee automatic skill selection; invoke the relevant skill explicitly when needed. To update installed global skills, use `npx skills update -g`; to discover newly added skills from tracked sources, use `npx skills update -g --discover`. Check for project-local copies of the same skill and follow the agent's precedence rules to avoid using an outdated version. For project-scoped or individual installation, see the sections below.
+
 ## Documentation setup
 
 Install the standalone skill in the target project:
