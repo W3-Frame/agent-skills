@@ -32,7 +32,13 @@ Confirm that the issue still describes the agreed work and has the appropriate o
 
 At a meaningful scope change, delivery or validation milestone, reassess the issue title, description, criteria, blockers and applicable project fields. Update inaccurate information and preserve meaningful history. Do not require an issue update for every commit or CI run.
 
-For a parent, keep a concise summary of delivered outcomes, remaining work, blockers and pending validation when those change. Link relevant children and evidence. Distinguish implementation, integration, checks and human acceptance; do not check unmet criteria, treat an abandoned child as delivered, or copy the execution log into the parent. Assess affected ancestors and relevant sibling branches for concrete changes in scope, dependencies, blockers or evidence, and update only where there is an actual impact. A stop in the closure sequence does not prevent reporting a concrete impact higher in the hierarchy. Respect each parent's role and local propagation rules.
+For a parent, keep a concise summary of delivered outcomes, remaining work, blockers and pending validation when those change. Link relevant children and evidence. Distinguish implementation, integration, checks and human acceptance; do not check unmet criteria, treat an abandoned child as delivered, or copy the execution log into the parent. When scope, dependencies, blockers, evidence or completion changes, trace the concrete impact through the hierarchy and related issues:
+
+1. Read the changed issue and its native parent chain. At each relevant ancestor, inspect sibling issues and their open descendants, and other explicitly related issues when a shared dependency, assumption, scope, sequence, criterion or evidence may be affected. Read closed issues when needed for context; do not change their state without evidence and authorization.
+2. Follow an affected branch downward through its open children and onward to related open issues when the same concrete impact applies. Track visited issues to avoid repeated work or cycles. Stop exploring a branch when no concrete impact remains; an adjacency or a shared parent alone is not a reason to change an issue.
+3. For each affected issue, reconcile its own title, description, dependencies, blockers, criteria and applicable project fields with verified evidence and authorized scope. Preserve unrelated content, existing decisions and human acceptance; report uncertainty instead of inventing a change. Read back changes and update the relevant parent summary when warranted.
+
+This impact traversal is independent of the ancestor closure assessment: an ineligible ancestor stops the closure sequence, not investigation of a demonstrated impact in another branch or higher in the hierarchy. Respect each issue's role and local propagation rules.
 
 ### 4. Complete, abandon or reopen
 
