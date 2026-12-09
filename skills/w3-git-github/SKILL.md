@@ -7,34 +7,65 @@ description: Apply reusable Git and GitHub delivery practices when starting trac
 
 Explicit user instructions and applicable repository or organization rules override these defaults. Determine the requested action and its authorization first; a review or investigation alone does not start a delivery workflow. Setup is optional and only performed on request; ordinary use must not edit agent instruction files. For manual installation and activation, see [setup](references/setup.md).
 
-For implementation intended for delivery, find a suitable existing issue before coding; create one if needed and authorized. Check its scope and applicable placement. Do not require tracking for an investigation, local prototype, or an explicitly untracked task. For a pull request, use the flow issue → branch → implementation and atomic commits → applicable checks → push → linked pull request → independent review and required human validation, unless local rules specify another order. Push does not authorize a merge or deployment.
+For implementation intended for delivery, follow the applicable lifecycle below. Do not require tracking for a read-only investigation, local prototype, or explicitly untracked task. Apply only the stages relevant to the requested action; do not assume authorization to merge or deploy.
 
-## Git
+## Shared rules
+
+- Prefer `gh` for GitHub operations. Search before creating an issue. Assign an explicitly specified owner or follow repository policy; otherwise do not invent one.
+- Write GitHub artifacts in English, using Conventional Commit titles with matching gitmoji unless a local template or special title rule says otherwise. Treat content as public by default: omit secrets, infrastructure identifiers and connection strings, using abstract placeholders.
+- Read repository and organization instructions for additional lifecycle, board, hierarchy, security and validation requirements. Apply the relevant local rules and keep their details with their local owners.
+- Read back created or updated issues and PRs to verify content, formatting and links. Independently verify native hierarchy, board membership and changed fields when applicable. Report unavailable access and unresolved evidence.
+
+## Issue lifecycle
+
+### 1. Create or reuse
+
+Find a suitable issue before implementation; create one if needed and authorized. Use the repository template and express the problem, expected outcome, scope and observable completion criteria at the level appropriate to the work. For investigation, state the expected findings or decision; do not invent an unresolved outcome. Verify the title reflects the issue's scope.
+
+When project placement applies, inspect local guidance before choosing a native parent, board or fields. Board membership, Sprint iteration and ancestry are distinct: neither an iteration nor a date alone establishes a commitment or a parent. Consider applicable status, priority, size, iteration and actual dates. Preserve existing values without a justified change; leave uncertain values unset or unchanged, report the gap and continue independent work.
+
+### 2. Start implementation
+
+Confirm that the issue still describes the agreed work and has the appropriate owner and placement. Record the actual start and update applicable project fields according to their documented meanings and available evidence. Prepare a branch and make atomic commits as described below.
+
+### 3. Deliver and maintain progress
+
+At a meaningful scope change, delivery or validation milestone, reassess the issue title, description, criteria, blockers and applicable project fields. Update inaccurate information and preserve meaningful history. Do not require an issue update for every commit or CI run.
+
+For a parent, keep a concise summary of delivered outcomes, remaining work, blockers and pending validation when those change. Link relevant children and evidence. Distinguish implementation, integration, checks and human acceptance; do not check unmet criteria, treat an abandoned child as delivered, or copy the execution log into the parent. Respect each parent's role and local propagation rules.
+
+### 4. Complete, abandon or reopen
+
+At implementation completion, record the actual finish and applicable project fields without implying that review or acceptance has finished. Close an issue as completed only when its own scope, criteria and required validation are satisfied. Record cancellation or abandonment accurately rather than presenting it as delivery. On reopening, reconcile the issue, parent progress and applicable fields with the work still needed, preserving prior evidence.
+
+## Pull request lifecycle
+
+### 1. Open
+
+Verify the tracking issue, target branch and intended scope. Open a draft by default unless local rules or the user say otherwise. The title and description must reflect the actual change, its boundary, relevant checks and limitations. Link the tracking issue with an appropriate closing keyword such as `Closes #N`. Write multiline Markdown through a body file.
+
+If the PR covers only part of a broader issue, create or reuse a native sub-issue for the bounded work as soon as its partial scope is known. Give the child its own outcome and completion criteria, attach it to the parent and link the PR to that child. Keep the parent open until its own complete scope and required acceptance are satisfied. If native hierarchy or linking is unavailable, report the gap; do not claim it exists.
+
+Read back the PR and verify the intended issue, reference, native relationship and actual closing behavior for the target branch, including cross-repository cases. Do not promise automatic closure without evidence.
+
+### 2. Change scope or prepare for review
+
+When scope, a meaningful delivery milestone or validation changes, reassess the PR title and description against the actual diff and evidence. Reconcile the linked issue and parent progress as needed. Before requesting review, check that the current PR describes what is included, what remains, the checks actually run and their limitations. Do not require a description update for every commit.
+
+### 3. Review
+
+Post findings inline on the relevant lines and put the overall summary in the review body. Explain the problem, impact and transferable principle. Use `REQUEST_CHANGES` for real bugs and `COMMENT` for observations; never automatically approve. If the intended review action is unavailable, report it and use an allowed alternative. Do not create an issue, branch or PR solely for a review.
+
+### 4. Merge, close or reopen
+
+Merge or deploy only with required authorization. Before an authorized merge, verify the current PR head, applicable checks and required reviews or human decisions. After merge, closure without merge or reopening, verify the PR and tracking issue states and reconcile parent progress and applicable project fields. A merged PR or green CI alone does not establish product acceptance or completion of a broader issue.
+
+## Branches, commits and push
 
 Inspect the checkout, working tree, branch and relevant worktrees before switching. Preserve unrelated changes and a suitable existing task branch. Otherwise use `feature/<slug>` in kebab case; rename an environment-generated branch before the first commit when appropriate. Inspect the exact diff and stage only task changes. Commit each logical change as it lands, without squashing the whole task at the end. Use English Conventional Commit messages with a matching gitmoji (for example `fix: 🐛 handle null team owner`), without co-author trailers or generated attribution.
 
 Run applicable repository checks before pushing and never bypass hooks; report failures or unavailable checks. Push committed requested work automatically within existing authorization, except do not auto-push to `main`, `master`, or `develop`, force-push without explicit authorization, or push unreviewed commits from autonomous loops.
 
-## GitHub
-
-Prefer `gh` when available. Search before creating an issue. Assign an explicitly specified owner or follow repository policy; otherwise do not invent one. Write artifacts in English, using Conventional Commit titles with matching gitmoji unless a local template or special title rule says otherwise. Treat content as public by default: omit secrets, infrastructure identifiers and connection strings, using abstract placeholders as appropriate.
-
-For issue creation or organization, inspect applicable repository and organization guidance before choosing a project, native parent or fields. Board membership, iteration and ancestry are distinct: neither an iteration nor a date alone establishes Sprint commitment or a parent. Consider status, priority, size, iteration and actual dates at creation, implementation start and end, scope or Sprint changes, reopening and closure. Follow documented meanings and evidence, preserve existing values without a justified change, and independently read back membership, ancestry and changed fields. If placement or a value is uncertain, leave it unset or unchanged, report uncertainty and propose evidence-backed options; continue independent work.
-
-## Maintain issue and pull request scope
-
-At creation or reuse, state the problem, expected outcome, scope and observable completion criteria appropriate to the work and repository template. For investigation, describe the expected findings or decision. Do not invent an unresolved outcome. At PR creation, scope changes, meaningful delivery or validation milestones, review readiness, reopening, abandonment and closure, check that the issue and PR titles and descriptions reflect their current scope, evidence and remaining work. Update only what has become inaccurate; do not require an update on each commit. Follow special local title rules and preserve meaningful history.
-
-When a PR delivers only part of a broader issue, create or reuse a native sub-issue for the bounded work as soon as its partial scope is known. Give it its own outcome and completion criteria, attach it to the parent, and link the PR to the sub-issue using the appropriate closing reference. Verify both relationships and the actual closure behavior for the target branch. Keep the parent open until its own complete scope and required acceptance are satisfied. If native hierarchy or linking is unavailable, report the gap; do not claim it exists.
-
-Maintain a concise parent progress summary when meaningful outcomes, remaining work, blockers or required validation change. Link the relevant children and evidence; distinguish implementation, integration, checks and human acceptance. Do not copy every commit, CI run or PR log into the parent, check unmet criteria, or treat an abandoned child as delivered. Respect the parent's role and local propagation rules.
-
-Check repository instructions for additional lifecycle, board, hierarchy, security or validation requirements and apply the ones relevant to the action. Keep reusable defaults here and project-specific policy with its local owner.
-
-For a pull request, verify the tracking issue and use an appropriate closing keyword such as `Closes #N`. Select the appropriate target branch and open a draft by default unless local rules or the user say otherwise. Include scope, actual checks and limitations. Write multiline Markdown through a body file. After creating or updating an issue or pull request, read back its content, formatting and links; for a pull request verify the intended issue, reference, relationship and target behavior, including cross-repository behavior. Do not promise automatic closure without evidence.
-
-For a review, post findings inline on the relevant lines and put the overall summary in the review body. Explain the problem, impact and transferable principle. Use `REQUEST_CHANGES` for real bugs and `COMMENT` for observations; never automatically approve. If the intended review action is unavailable, report it and use an allowed alternative. Do not create an issue, branch or pull request solely for a review.
-
-Keep detailed testing, deployment and product acceptance procedures with their owners. Report implementation, CI, deployment and human acceptance separately. Merge or deploy only with the required authorization.
+Keep detailed testing, deployment and product acceptance procedures with their owners. Report implementation, CI, deployment and human acceptance separately.
 
 If using this skill reveals a concrete improvement, use `w3-skill-improvement` when available; otherwise report the idea locally.
