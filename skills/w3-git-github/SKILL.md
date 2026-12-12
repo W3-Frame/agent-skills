@@ -48,21 +48,11 @@ This impact traversal is independent of the ancestor closure assessment: an inel
 
 #### 2.4.1. Report issue impacts to the user
 
-After an impact assessment, use the following format in the user-facing response, regardless of which agent performed the work. Use the same heading, field names, table columns and status labels for consistency; write explanations in the user's language. Do not post this report as a GitHub comment unless explicitly authorized.
+Lead the user-facing report with the concrete outcome or proposed change and its observable effect. If a decision or validation is genuinely required, state what needs a decision, how to inspect it (a preview, artifact or link), and the available next action. If access is unavailable, say so explicitly; do not imply that a preview exists or that acceptance is complete. If no decision is needed, state what happens next or that nothing is required. Do not add an approval gate or delay work already authorized.
 
-```markdown
-### Issue impact
+Distinguish proposals awaiting approval from authorized or completed work, and report implementation, CI, merge, deployment and human acceptance according to the evidence. Never present anticipated merge, validation or closure as completed. Write explanations in the user's language; do not post the report as a GitHub comment unless explicitly authorized.
 
-Scope: <starting issue, relationships inspected, and whether the assessment is complete; state any access or evidence limits>
-
-| Issue                                | Relationship                                        | Impact                                                                          | Action and status                                                         | Evidence                                                                      |
-| ------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| [<repository>#<number>](<issue URL>) | <origin, ancestor, sibling, descendant, or related> | <concrete effect on scope, dependency, blocker, criteria, progress, or closure> | <Applied, Proposed, Pending, or No change: describe the action or reason> | <link to the relevant issue, PR or other evidence; identify missing evidence> |
-
-Next: <remaining action, decision, or None>
-```
-
-Include the originating issue and each issue with a concrete impact, a proposed change or an unresolved finding. Identify cross-repository issues unambiguously. If no related issue is impacted, retain the table and record `No change` with the inspected scope; do not imply uninspected branches were checked. Distinguish an applied change and its readback from a proposal, a pending action and a possible future closure. Never present anticipated merge, validation or closure as already completed. Summarize large results only if every impacted issue remains individually identifiable. Use links for issue and PR references.
+After the outcome and any decision, include impact evidence in a form proportional to the task, such as concise prose, a list or a table. Identify the starting issue, relationships inspected, assessment completeness and access or evidence limits. Include the originating issue and every issue with a concrete impact, proposed change or unresolved finding; identify cross-repository issues unambiguously. For each, preserve its relationship, concrete effect, action and status (applied, proposed, pending or no change), relevant evidence links and unresolved gaps. Distinguish an applied change and its readback from a proposal or pending action. If no related issue is impacted, say so with the inspected scope; do not imply uninspected branches were checked. Summarize large results only if every impacted issue remains individually identifiable. Use links for issue and PR references. See [reporting examples](references/reporting-examples.md).
 
 ### 2.5. Complete, abandon or reopen
 
