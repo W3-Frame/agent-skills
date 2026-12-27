@@ -1,17 +1,19 @@
 # Proof strategy registry
 
-<!-- Template: use the existing canonical project registry if present; otherwise the default location is docs/testing/proof-strategies.md. Replace fictional examples with approved project data. Keep one stable canonical definition per ID; inspect known consumers before changing or retiring it. -->
+<!-- Template: use the existing canonical project registry if present; otherwise the default location is docs/testing/proof-strategies.md. Replace the fictional application and types below with approved project data. Preserve existing obligations and inspect known consumers before changing or retiring definitions. -->
 
-## Application and test-type vocabulary
+## [APPLICATION]
 
-[Define the application's uppercase single-token names, the meaning of each test type, and the stable order used when a strategy contains more than one type. State how the project records required real or mocked boundaries. Do not invent applications, tests or proof.]
+| Test type     | Meaning                                                                  |
+| :------------ | :----------------------------------------------------------------------- |
+| `UNIT`        | [Define the proof boundary for a focused unit in this application.]      |
+| `INTEGRATION` | [Define the real collaboration or hand-off this application can verify.] |
+| `E2E`         | [Define the end-to-end boundary for this application, if applicable.]    |
 
-## Strategies
+<!-- Repeat a section per application with its allowed types and meanings. Use project-approved uppercase single-token names; do not infer an application's tests, applicable types or passing results from this fictional example. -->
 
-| Strategy              | Application | Required Test Types | Meaning                                                                                         |
-| --------------------- | ----------- | ------------------- | ----------------------------------------------------------------------------------------------- |
-| `PS-BACKEND-UNIT`     | Backend     | UNIT                | A backend unit test must prove the backend-owned obligation.                                    |
-| `PS-BACKEND-UNIT-E2E` | Backend     | UNIT and E2E        | Both a backend unit test and an E2E test must prove the backend-owned obligation.               |
-| `PS-FRONTEND-E2E`     | Frontend    | E2E                 | An E2E test must prove the frontend-owned obligation at the boundary declared by the criterion. |
+## Composing a strategy
 
-<!-- For each criterion using a strategy, record its own outcome, boundary and rationale in its canonical assessment. E2E alone does not mean every dependency is real. -->
+[Specify one stable project-wide test-type order, how the project defines and distinguishes types, and how it attributes each type to an application (for example, the entry point of an E2E journey). Construct `PS-<APP>-<TYPE>[-<TYPE>...]` with one application and one or more of its allowed types. Each selected type is required; all strategies assigned to one criterion are also required. A separate registry row for every combination is unnecessary.]
+
+[A test's type follows its examined behavior and boundary; a title does not need a type prefix.]

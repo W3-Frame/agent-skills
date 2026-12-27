@@ -64,16 +64,15 @@
 
 ##### Test Coverage
 
-<!-- For assessed stories with defined proof boundaries, use one row per criterion and strategy, or link the canonical assessment. All types in a strategy and all strategies assigned to a criterion are cumulative. Do not invent a proof target for an unresolved draft. -->
+<!-- For assessed stories with defined proof boundaries, use one row per criterion, or link the canonical assessment. All types in a strategy and all strategies assigned to a criterion are cumulative. Do not invent a proof target for an unresolved draft. -->
 
-| Acceptance Criterion      | Proof Strategy        | Boundary and Rationale                                 | Current Evidence                      | Status        |
-| ------------------------- | --------------------- | ------------------------------------------------------ | ------------------------------------- | ------------- |
-| `AC-US-MODULE-SUB-001-01` | `PS-BACKEND-UNIT-E2E` | [Name the backend outcome and required real boundary.] | UNIT: Not assessed; E2E: Not assessed | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-01` | `PS-FRONTEND-E2E`     | [Name the client outcome and any mocked boundary.]     | E2E: Not assessed                     | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-02` | `PS-BACKEND-UNIT`     | [Name the independently verified backend rule.]        | UNIT: Not assessed                    | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-03` | `PS-FRONTEND-E2E`     | [Name the client failure outcome and its boundary.]    | E2E: Not assessed                     | 🔎 Unverified |
+| Acceptance Criterion      | Proof Strategy                         | Current Evidence | Status          |
+| :------------------------ | :------------------------------------- | :--------------- | :-------------- |
+| `AC-US-MODULE-SUB-001-01` | `PS-FRONTEND-UNIT`                     | FRONTEND-UNIT    | ✅ Met          |
+| `AC-US-MODULE-SUB-001-02` | `PS-FRONTEND-UNIT` + `PS-BACKEND-UNIT` | FRONTEND-UNIT    | ⚠️ Insufficient |
+| `AC-US-MODULE-SUB-001-03` | `PS-FRONTEND-E2E`                      | Not assessed     | 🔎 Unverified   |
 
-[Replace the fictional strategies with applicable registry IDs. List examined evidence separately by required test type and link representative tests; record unknowns and confirmed gaps without treating a file path or marker as proof. Link execution results separately when available.]
+[These fictional examples illustrate met, partially verified and unverified outcomes. Use `❌ Missing` only for a confirmed absence of proof and `📝 Pending` for an unresolved decision. Replace the fictional strategies with applicable registry IDs. List only the application and test types whose examined assertions and applicable boundaries establish proof for each criterion in `Current Evidence`, without links or annotations; list the criterion only once. Use `Not assessed` before review, `None verified` after a partial review finds no sufficient proof, or `None identified` after a sufficiently complete search and review finds none. If all required types across its strategies are established, mark the row `✅ Met`; if only some required types or strategies are established, use `⚠️ Insufficient`. Record unknowns and confirmed gaps without treating a marker as proof.]
 
 ##### Dependencies and Cross-domain Relationships
 
