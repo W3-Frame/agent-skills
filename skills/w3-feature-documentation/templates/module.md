@@ -66,12 +66,12 @@
 
 <!-- For assessed stories with defined proof boundaries, use one row per criterion and strategy, or link the canonical assessment. All types in a strategy and all strategies assigned to a criterion are cumulative. Do not invent a proof target for an unresolved draft. -->
 
-| Acceptance Criterion      | Proof Strategy        | Boundary and Rationale                                 | Current Evidence | Status        |
-| ------------------------- | --------------------- | ------------------------------------------------------ | ---------------- | ------------- |
-| `AC-US-MODULE-SUB-001-01` | `PS-BACKEND-UNIT-E2E` | [Name the backend outcome and required real boundary.] | Not assessed     | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-01` | `PS-FRONTEND-E2E`     | [Name the client outcome and any mocked boundary.]     | Not assessed     | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-02` | `PS-BACKEND-UNIT`     | [Name the independently verified backend rule.]        | Not assessed     | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-03` | `PS-FRONTEND-E2E`     | [Name the client failure outcome and its boundary.]    | Not assessed     | 🔎 Unverified |
+| Acceptance Criterion      | Proof Strategy        | Boundary and Rationale                                 | Current Evidence                      | Status        |
+| ------------------------- | --------------------- | ------------------------------------------------------ | ------------------------------------- | ------------- |
+| `AC-US-MODULE-SUB-001-01` | `PS-BACKEND-UNIT-E2E` | [Name the backend outcome and required real boundary.] | UNIT: Not assessed; E2E: Not assessed | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-01` | `PS-FRONTEND-E2E`     | [Name the client outcome and any mocked boundary.]     | E2E: Not assessed                     | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-02` | `PS-BACKEND-UNIT`     | [Name the independently verified backend rule.]        | UNIT: Not assessed                    | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-03` | `PS-FRONTEND-E2E`     | [Name the client failure outcome and its boundary.]    | E2E: Not assessed                     | 🔎 Unverified |
 
 [Replace the fictional strategies with applicable registry IDs. List examined evidence separately by required test type and link representative tests; record unknowns and confirmed gaps without treating a file path or marker as proof. Link execution results separately when available.]
 
