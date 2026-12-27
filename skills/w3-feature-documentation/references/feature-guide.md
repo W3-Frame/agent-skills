@@ -104,13 +104,15 @@ List each story with these columns; when a feature has multiple stories, use one
 
 ### Test coverage overview
 
-List the same stories with `User story`, `Main journey`, `Criteria coverage`, and `Gaps`. Identify the kind of journey and assessed coverage only when they have been mapped to evidence; otherwise use **Not assessed**. A coverage overview is not the result of the most recent test run. Do not invent a percentage or declare a gap closed without verification.
+Summarize the same stories using the project's established conventions; for a new overview, `User story`, `Main journey`, `Criteria coverage` (or `Coverage target`), and `Gaps` are useful columns. Identify the kind and scope of a journey only after mapping it to examined evidence. A criterion counts as covered only when the evidence meets its applicable proof obligations; if a criterion needs several kinds of proof, do not count it as fully covered until those obligations are met. Explain the counting basis and list full IDs for confirmed gaps, distinguishing partial evidence from unassessed coverage. Use **Not assessed** when the mapping has not been examined: absence of a reference alone is not a confirmed gap.
+
+Keep the overview concise. Link a detailed evidence report when one exists or is warranted, instead of adding another exhaustive criterion-by-criterion table to the feature document when the summary and linked report suffice. Keep the latest test execution results and their date separate from coverage assessment; neither establishes the other. Do not invent evidence, percentages, gaps, test results, or acceptance.
 
 ### Features and user stories
 
 For each feature, use its feature ID and title as a heading. Record the submodule if applicable, intended scope, and specification status. Under it, write the default story with its own ID and the same title, then its checkbox criteria. Additional stories use numbered IDs under the same feature root. Group criteria into **Main journey** and **Business rules and edge cases** where applicable. Close the module with links to relevant product documents or decision records.
 
-The following is an illustrative module file. The actor and outcomes are examples, not requirements for every project:
+The following is a fictional module file. Its proof obligations and evidence are illustrative, not requirements for every project. For this example, each criterion has one applicable test proof obligation. The evidence mapping was examined: the member assignment's integrated journey asserts both its criteria; the team assignment has a focused test for its first criterion, while inspection confirmed no appropriate test evidence for the second. The create story has not been assessed. The counts describe criteria with all applicable test proof, not the number of tests or a recent execution result.
 
 ```markdown
 # Task management
@@ -129,11 +131,11 @@ A task is work belonging to a project. Tasks may be organized without being dupl
 
 ## Test coverage overview
 
-| User story      | Main journey | Criteria coverage | Gaps         |
-| --------------- | ------------ | ----------------- | ------------ |
-| US-TASK-ORG-001 | Not assessed | Not assessed      | Not assessed |
-| US-TASK-002-01  | Not assessed | Not assessed      | Not assessed |
-| US-TASK-002-02  | Not assessed | Not assessed      | Not assessed |
+| User story      | Main journey               | Criteria coverage | Gaps                                                       |
+| --------------- | -------------------------- | ----------------- | ---------------------------------------------------------- |
+| US-TASK-ORG-001 | Not assessed               | Not assessed      | Not assessed                                               |
+| US-TASK-002-01  | Integrated journey         | 2 of 2 criteria   | None identified in the assessed scope                      |
+| US-TASK-002-02  | Partial: focused test only | 1 of 2 criteria   | `AC-US-TASK-002-02-02`: no appropriate test evidence found |
 
 ## Features
 
@@ -174,16 +176,18 @@ A task is work belonging to a project. Tasks may be organized without being dupl
 **As** a project member, **I want** to assign a task to a member, **so that** responsibility is clear.
 
 - [x] `AC-US-TASK-002-01-01` An authorized member can assign a task to a project member.
+- [x] `AC-US-TASK-002-01-02` The assigned member can see that task in their task list.
 
-Example evidence: the authorized assignment was observed at runtime; human product review is pending.
+Example evidence: the assignment and resulting task list were observed at runtime; an integrated journey asserts both. Human product review is pending.
 
 #### US-TASK-002-02 Assign a task to a team
 
 **As** a project member, **I want** to assign a task to a team, **so that** the team can coordinate responsibility.
 
-- [ ] `AC-US-TASK-002-02-01` An authorized member can assign a task to a project team.
+- [x] `AC-US-TASK-002-02-01` An authorized member can assign a task to a project team.
+- [ ] `AC-US-TASK-002-02-02` Team members can see that task in their team's task list.
 
-The criterion has not been assessed; this status does not establish that work has started.
+Example evidence: the assignment was observed at runtime and a focused test asserts it; the team task list remains unverified.
 
 ## Related documentation
 
@@ -229,7 +233,7 @@ When behavior changes, identify affected criteria and prior product review. Mark
 
 Keep intended implementation, implementation verification, expected test coverage, test execution results, and human product acceptance distinct. Inspect representative test assertions and their scope before treating a test as evidence for a criterion. A test marker, identifier, or file path provides traceability, not proof of assertion quality or a current passing run. Record unassessed coverage as such: a missing reference does not prove behavior or tests are absent.
 
-Choose proof appropriate to the rule, responsible boundary, and material failure risks. Distinguish focused tests, mocked journeys, and integrated journeys where relevant; no single layer proves every responsibility, and an integrated test is not mandatory for every criterion. Record known gaps and unresolved proof decisions without inventing percentages or results. Detailed proof registries are optional and proportional to the project.
+Choose proof appropriate to the rule, responsible boundary, and material failure risks. Map criteria to the evidence and applicable proof obligations actually examined before reporting coverage; a criterion may require multiple obligations. Distinguish focused tests, mocked journeys, and integrated journeys where relevant; no single layer proves every responsibility, and an integrated test is not mandatory for every criterion. Record known gaps and unresolved proof decisions without inventing percentages or results. Detailed proof registries are optional and proportional to the project, and may live in a linked report rather than duplicating them in the module.
 
 ## Separate product facts and ownership
 
