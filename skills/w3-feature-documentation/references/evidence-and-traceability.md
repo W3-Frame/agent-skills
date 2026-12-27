@@ -2,17 +2,95 @@
 
 This reference is part of the [feature documentation guide](feature-guide.md). A product contract, implementation verification, intended test coverage, the latest test run and human acceptance are distinct facts. Choose evidence according to the rule, responsible boundary and failure risk, then report what was actually examined.
 
-## Choosing proof
+## Proof strategy and ownership
 
-For each owned criterion, identify its observable result, responsible component or system boundary, and the evidence needed to verify that result. An independently failing hand-off may need an integrated journey, while a local rule can be established by a focused test. A mocked browser journey does not prove the real service hand-off; frontend and backend tests do not automatically establish integration. Integrated tests are not mandatory for every criterion. Multiple distinct obligations may require multiple pieces of evidence; one coherent test can support multiple criteria if its assertions prove each one.
+Each acceptance criterion owns the proof strategies needed to establish its independently verifiable outcome. An assessable criterion must have at least one applicable registered strategy; an empty strategy set never counts as covered. When its proof boundary is undecided, record the missing decision and leave the coverage unassessed. A user story summarizes the strategies and coverage of its owned criteria; do not add a separate story-level proof obligation or apply every strategy in a story to every criterion. If a project distinguishes use cases from user stories, link the relevant stories and criteria without treating those concepts as interchangeable. Select proof from actual ownership, risk and material boundaries, not merely from the technologies present in a journey.
 
-A project may define a proof-strategy registry and per-criterion proof tables. Reuse those where present; a registry, specific labels or a specific framework are not mandatory for every project. An unresolved draft may defer a proof boundary while naming the missing decision. Record current evidence, missing or insufficient proof and unassessed assertions separately. Keep the latest test execution result and its date or artifact in CI or a run record, rather than presenting a static coverage inventory as a passing run.
+Name each strategy `PS-<APP>-<TYPE>[-<TYPE>...]`, using uppercase alphanumeric tokens separated by hyphens. `<APP>` identifies the responsible application or domain, such as `BACKEND`, `FRONTEND`, `DASHBOARD` or `CONTRACT`; it does not describe where the test file is stored. Use a single token such as `BACKOFFICE` for an application whose name has multiple words. `<TYPE>` names a required test type, such as `UNIT`, `INTEGRATION` or `E2E`. Projects may define other unambiguous application and type tokens in their registry; do not assume that every project has a frontend, backend or a particular framework. Use a consistent ordering of test-type tokens within the project and never repeat a token within one ID.
 
-## Representative traceability
+For example, `PS-BACKEND-UNIT-E2E` requires both a backend unit test and an end-to-end test proving the declared backend obligation; `PS-FRONTEND-E2E` requires end-to-end proof for the frontend obligation. All types in one strategy are cumulative. An acceptance criterion may require several strategies, and all strategies assigned to that criterion are cumulative too. A single test may support several criteria or strategies only when its examined assertions and boundaries actually prove each obligation; a marker alone does not establish this.
 
-Give every criterion a stable ID, including those without automated tests. Link or tag representative tests at the smallest meaningful test or suite using the project's established mechanism. Use one most-specific ID for a test that proves one criterion and explicit metadata for a coherent test that proves several. Keep metadata near the assertions, and update or remove it when the test no longer proves the outcome. A criterion may need more than one test for distinct risks. Avoid tagging incidental low-level tests solely to improve a coverage report.
+`E2E` identifies a test type, not a guarantee that every system boundary is real. State the actual boundary and any mocked or stubbed dependency for each criterion and strategy. A mocked path cannot prove a hand-off that requires a real dependency. A unit-test pair does not prove integration. Do not require E2E for every criterion or project: select the types necessary to prove the relevant outcome and failure risk. Link a test's evidence to each required type it genuinely establishes; do not count a single test as multiple test types merely because it traverses several components.
 
-An identifier, comment or test path is a discovery and traceability aid; it is not proof of assertion quality, runtime behavior or a successful current run. Inspect the representative assertions and their scope before calling a proof obligation met. If a marker is stale or assertions do not establish the outcome, treat the evidence as unverified or insufficient and identify the gap. A missing reference is a traceability gap, not proof that behavior or tests are absent.
+## Strategy registry and criterion assessment
+
+Maintain one canonical project registry of the strategy IDs actually used, with each application's meaning, required test-type tokens and their meanings. Use [`templates/proof-strategies.md`](../templates/proof-strategies.md) as a starting point. A registry records the project's selected strategies and proof vocabulary; it is project data, not a copied W3 guide. Do not define the same ID differently in different feature documents. Record per-criterion boundaries and rationale alongside the chosen strategy, since the same strategy ID can apply to different outcomes and boundaries. Each use must remain independently assessable. If the same criterion and strategy require multiple independently failing boundaries, list and assess each obligation within that single criterion–strategy row; do not create duplicate identical IDs or treat one boundary as proof of another. Split a criterion when its product outcomes are independently verifiable rather than one cohesive result.
+
+For every owned story whose product and proof boundaries are defined and whose coverage is being assessed, record a proof table after the acceptance criteria, or link an equally accessible canonical assessment when the project maintains it separately. Use one row per acceptance criterion and strategy with `Acceptance Criterion | Proof Strategy | Boundary and Rationale | Current Evidence | Status`. Each row identifies the actual outcome and real or mocked boundary; lists the examined representative evidence by test type; and evaluates all types required by that strategy. Use `✅ Met` only after every required obligation is examined and established; `⚠️ Insufficient` when at least one relevant proof exists but another required obligation is missing or insufficient; `❌ Missing` only when the assessed scope confirms no relevant proof for the required obligations; `🔎 Unverified` when a required assertion or boundary is unknown; and `📝 Pending` for a named unresolved product or proof decision. An unknown required obligation takes precedence over a numerical coverage ratio; retain separately any confirmed gaps. A reference-only story does not own a duplicate table. An unresolved draft can defer strategy selection by recording its missing decision and `📝 Not assessed` in the overview.
+
+### Recording evidence by required test type
+
+Use one `Current Evidence` segment for each type in the strategy ID, in its declared order. Separate segments with `; `. Within a segment, write `TYPE: ` followed by one or more concrete test references separated by `+`; put an examination state after **each** reference. Use a Markdown link to a test or a reproducible test identifier in backticks. For example:
+
+```text
+UNIT: `tests/unit/task.test.ts#create` (examined); E2E: `tests/e2e/task.spec.ts#create` (unexamined)
+UNIT: [first test](tests/task.test.ts#first) (examined) + [second test](tests/task.test.ts#second) (examined, insufficient); E2E: None linked
+UNIT: Not assessed; E2E: Not assessed
+```
+
+`(examined)` is a reviewer's explicit attestation that the test's assertions and exercised boundaries were examined for the applicable obligation; it does not claim this reference alone proves the entire obligation. `(examined, insufficient)` identifies a reviewed reference that is insufficient by itself; it may contribute partial evidence alongside other examined references. `(unexamined)` records a known reference not yet reviewed. Do not infer an examination state from an ID, path, title, marker or automated scan. A reviewer must explicitly assess whether the examined references together prove every required outcome and boundary before marking a strategy `✅ Met`. An unexamined reference or an insufficient reference alone does not establish a missing proof.
+
+For example, one examined unit test may prove authorization and another examined unit test may prove persistence. If the reviewer verifies that both are required and together establish the unit obligation, record both references under `UNIT`, mark each `(examined)`, and document their combined sufficiency. Neither marker establishes that conclusion automatically. If an E2E type is also required, its proof remains a separate obligation.
+
+`None linked` means only that no representative reference is linked for that test type. It does **not** establish that no relevant test exists, and by itself never justifies `❌ Missing`. If the relevant test scope has not been searched, use `🔎 Unverified` and `Not assessed` in the overview; record a confirmed absence only after examining that scope and state the assessment in the canonical evidence. `Not assessed` means the test evidence itself is unknown, not that tests are absent. Record actual real or mocked boundaries and the reason they are required in `Boundary and Rationale`, independently of the test type. Execution status and product acceptance are not encoded by `(examined)`.
+
+The separators `; ` and `+` delimit segments and references. Keep those separators and table pipes out of reference labels and backticked identifiers; use short labels or encode literal delimiters in identifiers. In Markdown link destinations percent-encode literal semicolons, pipes, plus signs and ambiguous parentheses as `%3B`, `%7C`, `%2B`, `%28` and `%29`. This makes multiple references parseable without tying the convention to a language or test runner.
+
+A criterion is covered only when every required type in every assigned strategy is `✅ Met`. Count that criterion once in the story overview, never once per test or per strategy. If any required assertion or proof obligation has not been examined, use `🔎 Not assessed` for the story's coverage target rather than a speculative ratio; retain known confirmed gaps and describe unknown evidence separately. Test execution results and dates belong in CI or a run record. Evidence of implementation and product acceptance remain separate from this coverage assessment.
+
+## Acceptance-criterion traceability
+
+Give every criterion a stable `AC-US-*` ID, even when no automated test exists. Keep representative test titles focused on observable behavior and use concise declarative present-tense phrases rather than prefixing titles with `should`.
+
+When one representative test proves exactly one criterion, prefix its test title with the criterion ID. When a suite represents one story, prefix the enclosing suite title with the story ID; the individual path title uses its criterion ID when it proves one criterion. The enclosing story ID and a single criterion ID are hierarchical context, not two criterion proofs and do not by themselves require a `Covers` block. When one coherent test proves two or more canonical IDs, put a structured `Covers` block immediately before the smallest representative test and list every ID; do not use a `Covers` block for just one ID:
+
+```typescript
+it("[AC-US-TASK-001-01] creates a task for an authorized member", () => {
+  // Assert the criterion's observable outcome.
+});
+
+/**
+ * Covers:
+ * - [AC-US-TASK-001-02]
+ * - [AC-US-TASK-001-03]
+ */
+it("applies the task's access and validation rules", () => {
+  // Assert each criterion attributed to this test.
+});
+```
+
+For test frameworks without editable titles, suites or adjacent comments, use equivalent framework metadata or the project's nearest maintained test-to-ID mapping, and report the limitation. Keep identifiers next to the assertions they represent. One criterion can have several representative tests for distinct obligations or failure paths; avoid tagging incidental low-level tests merely to improve a report. Update or remove markers when the assertions no longer prove the outcome.
+
+An identifier, comment, metadata entry or test path is a traceability aid, not proof of assertion quality, runtime behavior or a successful current run. Inspect representative assertions and their scope before declaring an obligation met. A missing marker is a traceability gap, not proof that behavior or tests are absent.
+
+## Traceability inventory
+
+For an assessed scope, maintain or generate a reviewable inventory linking each owned criterion and its assigned strategy to the smallest representative tests, their application and declared test type, and the actual boundaries or mocks. Record criteria with no direct marker separately from tests confirmed absent after review; retain unmapped test files as a review queue. Also identify technical-only tests and feature-level links without attributing them to a criterion merely because they share a file or implementation. A static inventory is traceability metadata: it cannot establish assertion quality, product intent, current access or the latest passing run.
+
+Projects may use their own scripts or test metadata to generate this inventory. Do not assume a particular programming language, report location, command, CI provider or test runner. If the inventory cannot classify a boundary or test type, mark it unknown and inspect the test instead of inferring proof from a filename or a strategy name.
+
+## Worked criterion-to-overview example
+
+The following fictional assessment uses three criteria from `US-TASK-008`. Criterion 01 describes one cohesive result: an authorized member creates a task and sees the resulting task in the project. The backend and frontend rows assess their respective responsibilities for that one outcome. The registry defines `PS-BACKEND-UNIT-E2E` as requiring both test types, and `PS-FRONTEND-E2E` as requiring an E2E test. The boundary and examined assertions below belong to this example only. The backend E2E must cross the real service boundary; the frontend E2E may mock that boundary because its assigned obligation is limited to the visible client result.
+
+| Acceptance Criterion | Proof Strategy        | Boundary and Rationale                                                                        | Current Evidence                                                     | Status          |
+| -------------------- | --------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------- |
+| `AC-US-TASK-008-01`  | `PS-BACKEND-UNIT-E2E` | Backend persists an authorized task; a real service hand-off is required.                     | UNIT: `tests/unit/tasks.test.ts#create` (examined); E2E: None linked | ⚠️ Insufficient |
+| `AC-US-TASK-008-01`  | `PS-FRONTEND-E2E`     | Frontend displays the resulting task; backend may be mocked for this client obligation.       | E2E: `tests/e2e/tasks.spec.ts#create` (examined)                     | ✅ Met          |
+| `AC-US-TASK-008-02`  | `PS-BACKEND-UNIT`     | Backend rejects an invalid title.                                                             | UNIT: `tests/unit/tasks.test.ts#reject-title` (examined)             | ✅ Met          |
+| `AC-US-TASK-008-03`  | `PS-FRONTEND-E2E`     | Frontend presents the accessible task list; backend may be mocked for this client obligation. | E2E: `tests/e2e/tasks.spec.ts#list` (examined)                       | ✅ Met          |
+
+The real-boundary test scope was examined independently and confirmed that no relevant E2E test proves criterion 01; `None linked` alone would not prove this. Criterion 01 is counted once and is not met: its frontend strategy is met but the backend strategy still lacks its required real-boundary E2E proof. Criteria 02 and 03 each have all assigned strategies met. Assuming the main journey has been assessed as partial, the story summary is:
+
+| User Story  | Main Journey | Coverage Target | Gaps                |
+| ----------- | ------------ | --------------- | ------------------- |
+| US-TASK-008 | 🚧 Partial   | ⚠️ 2/3 met      | `AC-US-TASK-008-01` |
+
+If any required assertion in this example had not been reviewed, that row would be `🔎 Unverified` and the story's target would be `🔎 Not assessed`, rather than `2/3`. Keep any already confirmed gap visible and identify the unreviewed assertion separately. Neither table represents the latest test execution or a product acceptance decision.
+
+## Authorized adoption and migration
+
+Apply this shared method to new or changed documentation within the authorized scope. Existing projects may continue using their current registry and identifiers until a migration is authorized; do not silently rewrite product requirements, proof boundaries, test markers or identifiers to match the new format. When an authorized migration changes strategy IDs, inspect every definition and its actual obligations, then update all known criterion rows, registry entries, reports, scripts, tests and other consumers together. Old IDs that describe distinct boundaries or mocked behavior cannot be mapped safely by string substitution alone. Preserve each required test type and real or mocked boundary, check for collisions and report references or evidence that could not be verified.
 
 ## Test Coverage Overview
 
