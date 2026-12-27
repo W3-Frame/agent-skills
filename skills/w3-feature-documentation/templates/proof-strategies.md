@@ -1,6 +1,6 @@
 # Proof strategy registry
 
-<!-- Template: replace these fictional examples with the strategies actually selected for the project. The registry is project data, not a copy of the W3 guide. Keep one canonical definition per ID. -->
+<!-- Template: use the existing canonical project registry if present; otherwise the default location is docs/testing/proof-strategies.md. Replace fictional examples with approved project data. Keep one stable canonical definition per ID; inspect known consumers before changing or retiring it. -->
 
 ## Application and test-type vocabulary
 
