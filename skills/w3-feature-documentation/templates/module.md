@@ -30,6 +30,8 @@
 
 <!-- Describe verified gaps separately from unknown evidence. This overview is not a test-run result. -->
 
+**Proof strategy registry:** [Project proof strategies]({{proof-strategy-path}})
+
 ## Submodule: Submodule name
 
 ### FEAT-MODULE-SUB-001: Feature title
@@ -60,17 +62,18 @@
 
 <!-- Retain all three categories; explicitly state when a category has no applicable cases. A checkbox means implementation verification, not human acceptance. -->
 
-##### Evidence and Coverage
+##### Test Coverage
 
-<!-- Optional detail: use this table when useful or required by the project. A concise overview with a link to an evidence report may be sufficient. -->
+<!-- For assessed stories with defined proof boundaries, use one row per criterion and strategy, or link the canonical assessment. All types in a strategy and all strategies assigned to a criterion are cumulative. Do not invent a proof target for an unresolved draft. -->
 
-| Acceptance Criterion      | Required Proof                           | Evidence Examined | Assessment   |
-| ------------------------- | ---------------------------------------- | ----------------- | ------------ |
-| `AC-US-MODULE-SUB-001-01` | [Describe the rule or boundary to prove] | Not assessed      | Not assessed |
-| `AC-US-MODULE-SUB-001-02` | [Describe the rule or boundary to prove] | Not assessed      | Not assessed |
-| `AC-US-MODULE-SUB-001-03` | [Describe the rule or boundary to prove] | Not assessed      | Not assessed |
+| Acceptance Criterion      | Proof Strategy        | Boundary and Rationale                                 | Current Evidence | Status        |
+| ------------------------- | --------------------- | ------------------------------------------------------ | ---------------- | ------------- |
+| `AC-US-MODULE-SUB-001-01` | `PS-BACKEND-UNIT-E2E` | [Name the backend outcome and required real boundary.] | Not assessed     | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-01` | `PS-FRONTEND-E2E`     | [Name the client outcome and any mocked boundary.]     | Not assessed     | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-02` | `PS-BACKEND-UNIT`     | [Name the independently verified backend rule.]        | Not assessed     | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-03` | `PS-FRONTEND-E2E`     | [Name the client failure outcome and its boundary.]    | Not assessed     | 🔎 Unverified |
 
-[Link representative implementation, runtime observations, and tests after examining them. Record required proof decisions and verified gaps without treating a file path or test identifier as proof. Link execution results separately when available.]
+[Replace the fictional strategies with applicable registry IDs. List examined evidence separately by required test type and link representative tests; record unknowns and confirmed gaps without treating a file path or marker as proof. Link execution results separately when available.]
 
 ##### Dependencies and Cross-domain Relationships
 
