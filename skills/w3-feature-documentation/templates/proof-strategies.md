@@ -14,6 +14,6 @@
 
 ## Composing a strategy
 
-[Specify one stable project-wide test-type order and how the project defines and distinguishes types. Construct `PS-<APP>-<TYPE>[-<TYPE>...]` with one application and one or more of its allowed types. Each selected type is required; all strategies assigned to one criterion are also required. A separate registry row for every combination is unnecessary.]
+[Specify one stable project-wide test-type order, how the project defines and distinguishes types, and how it attributes each type to an application (for example, the entry point of an E2E journey). Construct `PS-<APP>-<TYPE>[-<TYPE>...]` with one application and one or more of its allowed types. Each selected type is required; all strategies assigned to one criterion are also required. A separate registry row for every combination is unnecessary.]
 
 [A test's type follows its examined behavior and boundary; a title does not need a type prefix.]
