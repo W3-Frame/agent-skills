@@ -104,7 +104,18 @@ List each story with these columns; when a feature has multiple stories, use one
 
 ### Test coverage overview
 
-Summarize the same stories using the project's established conventions; for a new overview, `User story`, `Main journey`, `Criteria coverage` (or `Coverage target`), and `Gaps` are useful columns. Identify the kind and scope of a journey only after mapping it to examined evidence. A criterion counts as covered only when the evidence meets its applicable proof obligations; if a criterion needs several kinds of proof, do not count it as fully covered until those obligations are met. Explain the counting basis and list full IDs for confirmed gaps, distinguishing partial evidence from unassessed coverage. Use **Not assessed** when the mapping has not been examined: absence of a reference alone is not a confirmed gap.
+Summarize the same stories using the project's established conventions; for a new overview, `User story`, `Main journey`, `Criteria coverage` (or `Coverage target`), and `Gaps` are useful columns. Identify the kind and scope of a journey only after mapping it to examined evidence. A criterion counts as covered only when the evidence meets its applicable proof obligations; if a criterion needs several kinds of proof, do not count it as fully covered until those obligations are met. Explain the counting basis. In `Gaps`, list only the full IDs of criteria confirmed to have no relevant tests; use `—` when none are identified in the assessed scope and **Not assessed** when the mapping has not been examined. Absence of a reference alone is not a confirmed gap. Explain insufficient or partial proof separately, for example in a linked report, rather than implying that a criterion with tests has none.
+
+For a new overview, use a consistent, defined vocabulary for `Main journey`, adapting it to the project's test strategy and existing conventions:
+
+- **Integrated:** a test covers the complete main journey across the relevant boundaries in the assessed scope.
+- **Partial:** a test covers only part of the main journey; focused tests alone do not establish a partial journey.
+- **Mocked:** a main-journey test replaces one or more relevant boundaries with mocks; identify the boundaries in supporting evidence.
+- **Browser:** a main-journey test exercises the journey in a browser; its boundaries and use of mocks are defined by the supporting evidence.
+- **Planned:** a main-journey test is intended but not yet present, as confirmed in the assessed scope. Focused tests may still exist.
+- **Not assessed:** the main journey's test evidence has not been assessed.
+
+These labels describe journey scope or test approach, not a test run result or full criteria coverage. Browser and mocked tests may also be integrated or partial: state the project's precedence or combine labels when needed to avoid ambiguity. None of these test approaches is mandatory for every project or criterion.
 
 Keep the overview concise. Link a detailed evidence report when one exists or is warranted, instead of adding another exhaustive criterion-by-criterion table to the feature document when the summary and linked report suffice. Keep the latest test execution results and their date separate from coverage assessment; neither establishes the other. Do not invent evidence, percentages, gaps, test results, or acceptance.
 
@@ -112,7 +123,7 @@ Keep the overview concise. Link a detailed evidence report when one exists or is
 
 For each feature, use its feature ID and title as a heading. Record the submodule if applicable, intended scope, and specification status. Under it, write the default story with its own ID and the same title, then its checkbox criteria. Additional stories use numbered IDs under the same feature root. Group criteria into **Main journey** and **Business rules and edge cases** where applicable. Close the module with links to relevant product documents or decision records.
 
-The following is a fictional module file. Its proof obligations and evidence are illustrative, not requirements for every project. For this example, each criterion has one applicable test proof obligation. The evidence mapping was examined: the member assignment's integrated journey asserts both its criteria; the team assignment has a focused test for its first criterion, while inspection confirmed no appropriate test evidence for the second. The create story has not been assessed. The counts describe criteria with all applicable test proof, not the number of tests or a recent execution result.
+The following is a fictional module file. Its proof obligations and evidence are illustrative, not requirements for every project. For this example, each criterion has one applicable test proof obligation. The evidence mapping was examined: the member assignment's integrated journey asserts both its criteria; a partial journey test asserts the team assignment's first criterion, while inspection confirmed no relevant tests for the second. The create story has not been assessed. The counts describe criteria with all applicable test proof, not the number of tests or a recent execution result.
 
 ```markdown
 # Task management
@@ -131,11 +142,11 @@ A task is work belonging to a project. Tasks may be organized without being dupl
 
 ## Test coverage overview
 
-| User story      | Main journey               | Criteria coverage | Gaps                                                       |
-| --------------- | -------------------------- | ----------------- | ---------------------------------------------------------- |
-| US-TASK-ORG-001 | Not assessed               | Not assessed      | Not assessed                                               |
-| US-TASK-002-01  | Integrated journey         | 2 of 2 criteria   | None identified in the assessed scope                      |
-| US-TASK-002-02  | Partial: focused test only | 1 of 2 criteria   | `AC-US-TASK-002-02-02`: no appropriate test evidence found |
+| User story      | Main journey | Criteria coverage | Gaps                   |
+| --------------- | ------------ | ----------------- | ---------------------- |
+| US-TASK-ORG-001 | Not assessed | Not assessed      | Not assessed           |
+| US-TASK-002-01  | Integrated   | 2 of 2 criteria   | —                      |
+| US-TASK-002-02  | Partial      | 1 of 2 criteria   | `AC-US-TASK-002-02-02` |
 
 ## Features
 
@@ -187,7 +198,7 @@ Example evidence: the assignment and resulting task list were observed at runtim
 - [x] `AC-US-TASK-002-02-01` An authorized member can assign a task to a project team.
 - [ ] `AC-US-TASK-002-02-02` Team members can see that task in their team's task list.
 
-Example evidence: the assignment was observed at runtime and a focused test asserts it; the team task list remains unverified.
+Example evidence: the assignment was observed at runtime and a partial journey test asserts it; the team task list remains unverified.
 
 ## Related documentation
 
