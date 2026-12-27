@@ -1,238 +1,90 @@
 # Feature documentation guide
 
-Use this guide to document a product's intended capabilities and track their state. It applies to planned, in-progress, and implemented work. The resulting documentation depends on the project's product decisions and evidence: do not infer requirements, implementation, or acceptance from this guide alone.
+Use this guide to document planned, in-progress, and implemented product capabilities. It defines the shared feature documentation contract; project decisions determine the actual requirements. Do not invent intent, implementation, test results, or product acceptance. Apply it to new and changed documentation within the authorized scope, preserving existing requirements and links while planning any broader migration.
 
-## Concepts
+For the acceptance and human review contract, see [Acceptance and review](acceptance-and-review.md). For proof boundaries, representative tests, and coverage, see [Evidence and traceability](evidence-and-traceability.md). Use the bundled [catalogue template](../templates/feature-catalogue.md) and [module template](../templates/module.md) for new documentation. The installed references and their source repository are the shared guide: do not copy a second guide into each project.
 
-- **Module:** a functional domain grouping related capabilities, such as task management. A submodule may group related features when useful.
-- **Feature:** a specific capability that enables a user or another system to achieve an identifiable, observable result. It has a clear scope and is testable independently of its technical implementation.
-- **User story (US):** a need stated from an actor's perspective: **As** an actor, **I want** a capability, **so that** I achieve a meaningful outcome. The default story uses the feature's title and has its own identifier derived from the feature root.
-- **Acceptance criterion (AC):** a verifiable condition describing an expected result or rule for a story. Each criterion has its own identifier and checkbox.
+## Concepts and feature eligibility
 
-For example, **Task management** is a module; an optional **Task organization** submodule groups related capabilities. **Create a task**, **Edit a task**, and **Delete a task** are separate features when each has its own user outcome. The create story explains who needs that capability and why; its criteria describe observable behavior, including relevant rules and failures. A feature generally has one story. Add stories only for genuinely distinct needs within the same capability, not for technical layers, channels, or individual UI clicks. Inspect the existing product model before regrouping historical entries; preserve established conventions, identifiers, requirements, and links rather than forcing a migration to match this example.
+- **Module:** a functional domain grouping related capabilities and owning their shared product model.
+- **Submodule:** an optional functional grouping of related features within a module; it does not require a separate document.
+- **Feature:** a capability enabling an actor to achieve a distinct, observable outcome, independent of implementation and access channel.
+- **User story (US):** an actor's need and desired benefit: **As** an actor, **I want** a capability, **so that** I achieve an outcome. A feature generally has one default story with the same title; additional stories express distinct actor goals within that capability.
+- **Acceptance criterion (AC):** a cohesive, independently verifiable functional outcome or business rule for a story. Each criterion has an identifier and a checkbox.
 
-## Folder layout
+For example, task management is a module and task organization can be a submodule. Creating, editing, and deleting a task are separate features when each achieves a distinct outcome. Do not create features merely for routes, UI clicks, technical layers, components, or access channels. Inspect the product model before regrouping historical entries.
 
-```text
-docs/features/
-├── README.md          # Catalogue of modules and features
-├── GUIDE.md           # This reusable guide
-├── tasks.md           # One file for the task-management module
-└── <module>.md        # One file for each additional module
-```
+Document accepted or explicitly proposed capabilities, including those not yet implemented or accessible. Label proposed scope, unknowns, and outstanding product decisions. A planned capability need not have an entry point. For a claim of current access, inspect the relevant navigation or API entry point, meaningful actions, permissions, and guards; otherwise say access is not assessed. Exclude placeholders, playgrounds, orphaned routes, and technical mechanisms as standalone capabilities unless they deliver an independent product outcome.
 
-A module may instead use `docs/features/<module>/README.md` when focused companion files are useful. Prefer a single module file when it suffices. The catalogue lists each module and feature, its intended scope and state, and links to its definition. A module file contains the shared product model, status and test coverage overviews, followed by its features and stories. Submodules are groupings within a module, not additional required files.
+## Ownership and layout
 
-In the catalogue, use a module table (`Module | Scope`) followed by feature tables (`ID | Feature | Intended scope | Status`). Link each module and feature to its definition in the corresponding module file. Label proposed and undecided scope explicitly.
+Keep one canonical owner for each kind of information:
 
-A feature is defined once regardless of access channel. If a capability is available through an interface, an API, or an agent, specify the applicable channels and verification without duplicating the product feature.
+| Information                                                       | Canonical owner                                        |
+| ----------------------------------------------------------------- | ------------------------------------------------------ |
+| Module and feature navigation, scope and summarized status        | Feature catalogue                                      |
+| Product model, feature stories, criteria, story status and review | Owning module document                                 |
+| Detailed feature-specific rules that would obscure the journey    | Focused document linked from the owning story          |
+| Shared architecture, API or technical behavior                    | The relevant implementation or technical documentation |
+| Decisions and trade-offs                                          | Product decisions or ADRs                              |
+| Executable behavior and evidence                                  | Code and tests                                         |
+| Active delivery and historical changes                            | Issues, pull requests and version control              |
+
+Use `docs/features/README.md` as the default catalogue and `docs/features/<module>/README.md` as the default module document. A project may retain an established module file path such as `docs/features/tasks.md`. Preserve valid project paths and identifiers unless a migration is authorized. Focused companion documents are useful where needed, but the story remains discoverable and links to its details. Do not split a single product journey by implementation layer or duplicate its criteria in an index.
+
+The catalogue lists modules and features, intended scope and story status. It links to each canonical feature and mirrors the story's state: for multiple stories show the distribution, such as `1 ✅ Done · 1 🧪 Validation`. It does not own a second set of criteria or infer completion from counts. Keep the catalogue and module views consistent when membership or status changes.
+
+When use-case views help readers navigate the product, place the system-wide overview in the catalogue and detailed module views in their owning module documents. Show the relevant actors, story IDs and statuses; link the stories rather than duplicating their contracts. A use-case view describes intended scope and recorded status, not proof of current access, test coverage or acceptance. Add diagrams only when they clarify the relationships and follow the project's diagram policy.
+
+## Cross-domain relationships
+
+One user action may affect several domains without each domain owning the same action. Give the initiating action, orchestration or shared policy one canonical owner; each affected story owns its distinct observable result. Link the relevant story IDs in both directions when appropriate and name the relationship and responsibilities. For example, the initiating domain owns a transfer and its authorization; the receiving domain owns the resulting balance and availability. A report owns its projection, not a duplicate transfer. Link shared policies to their owner instead of copying them. A test can support criteria in multiple stories without duplicating the operation.
 
 ## Identifiers
 
-Give each module a unique prefix and each submodule a distinct prefix within its module. A feature in a submodule uses `FEAT-<MODULE>-<SUBMODULE>-<FEATURE>`; a feature without a submodule uses `FEAT-<MODULE>-<FEATURE>`. Use a three-digit feature number, unique within its full prefix. Derive story and criterion IDs from the complete feature root:
+Assign a unique module prefix and a distinct submodule prefix within the module. A feature in a submodule uses `FEAT-<MODULE>-<SUBMODULE>-<FEATURE>`; a feature directly in a module uses `FEAT-<MODULE>-<FEATURE>`. Use a three-digit feature number unique within its complete prefix. Story and criterion suffixes use two digits and derive from the full feature root:
 
-| Feature                                   | Stories                                    | Acceptance criteria                                    |
-| ----------------------------------------- | ------------------------------------------ | ------------------------------------------------------ |
-| `FEAT-TASK-ORG-001` with one story        | `US-TASK-ORG-001`                          | `AC-US-TASK-ORG-001-01`, `AC-US-TASK-ORG-001-02`       |
-| `FEAT-TASK-ORG-001` with multiple stories | `US-TASK-ORG-001-01`, `US-TASK-ORG-001-02` | `AC-US-TASK-ORG-001-01-01`, `AC-US-TASK-ORG-001-02-01` |
-| `FEAT-TASK-PLAN-001` in another submodule | `US-TASK-PLAN-001`                         | `AC-US-TASK-PLAN-001-01`                               |
-| `FEAT-TASK-002` without a submodule       | `US-TASK-002`                              | `AC-US-TASK-002-01`                                    |
+| Feature                               | Stories                                    | Acceptance criteria                                    |
+| ------------------------------------- | ------------------------------------------ | ------------------------------------------------------ |
+| `FEAT-TASK-ORG-001`, one story        | `US-TASK-ORG-001`                          | `AC-US-TASK-ORG-001-01`, `AC-US-TASK-ORG-001-02`       |
+| `FEAT-TASK-ORG-001`, multiple stories | `US-TASK-ORG-001-01`, `US-TASK-ORG-001-02` | `AC-US-TASK-ORG-001-01-01`, `AC-US-TASK-ORG-001-02-01` |
+| `FEAT-TASK-002`, no submodule         | `US-TASK-002`                              | `AC-US-TASK-002-01`                                    |
 
-Story and criterion suffixes use two digits. When adding a second story, rename the existing `US-TASK-ORG-001` to `US-TASK-ORG-001-01` and its criteria accordingly; give the new story `US-TASK-ORG-001-02`.
+When adding a second story, rename the existing single story to the `-01` story suffix and rename all its criteria under that new story root. For example, `US-TASK-ORG-001` becomes `US-TASK-ORG-001-01`, and `AC-US-TASK-ORG-001-01` becomes `AC-US-TASK-ORG-001-01-01`. Assign the second story `US-TASK-ORG-001-02`. Update known catalogue entries, links, anchors, references, tests, traceability metadata and other consumers; check collisions, preserve requirements and report consumers that cannot be verified or updated. A separate mapping deliverable is not required. Renaming can break external links; identify known external consumers and report any that cannot be updated.
 
-When discussing or reorganizing a module, check whether existing IDs reflect its proposed structure and proactively suggest changes where helpful, including when features move between submodules. Respect the project's conventions and requested scope; do not apply a migration merely to match this guide or treat a discussion as authorization to change files. When an ID change is applied, search for and update known uses, including derived story and criterion IDs, catalogue entries, anchors, links, tests, and other consumers. Check for collisions and report references that cannot be verified or updated, including external references where applicable. No separate old-to-new mapping deliverable is required. Preserve requirements and any unmigrated criteria.
+Otherwise keep identifiers stable. Allocate each criterion sequence number once within its story, do not renumber on reordering or deletion, and do not reuse retired numbers. Keep an AC's ID when it moves between categories. Once a feature has used multiple story suffixes, retain those suffixes if one story is later removed. When discussing a changed module or submodule structure, proactively assess whether identifiers still reflect it. Apply any approved ID change with the same consumer checks, preserving legacy IDs and requirements outside the requested migration.
 
-Otherwise keep IDs stable, assign unused numbers, and do not renumber entries after reordering or removal. Once a feature has used multiple story suffixes, retain those suffixes even if a story is later removed, so remaining references stay stable.
+## Required catalogue and module contents
 
-## Feature catalogue file (`README.md`)
+Start the catalogue with its purpose and status legend. Provide a module navigation table and feature tables grouped by module. Each feature row identifies the feature, links to its owning definition, and shows intended scope and the story status or distribution. Mark undecided or proposed scope explicitly.
 
-The catalogue is a navigation and tracking overview. The module file owns the detailed product model, stories, and criteria; do not copy those details into the catalogue. Start with a short purpose and status legend, followed by a module table and feature tables grouped by module.
+The module document is the canonical reviewable product contract. Present, in a logical reading order:
 
-- **Module / Scope:** link to the module file and summarize its domain or feature count. A count is not a completion measure.
-- **ID / Feature:** show the feature ID and link the feature title to its definition in the module file.
-- **Intended scope:** state the project's intended release or mark it proposed or undecided. Scope is separate from progress.
-- **Status:** mirror the single story status for a one-story feature. For multiple stories, show the distribution (for example, `1 ✅ Done · 1 🧪 Validation · 1 🚧 In Progress`), not an unexplained aggregate. The module overview owns each individual story status. Keep both views consistent when status or feature membership changes; counts alone do not establish completion or review across stories.
+1. **Title and scope:** domain, actors, boundaries and intended scope; mark open decisions.
+2. **Product model and lifecycle:** terminology, relationships, shared rules and state transitions needed to understand the stories. Include diagrams when they clarify the model and follow project diagram conventions.
+3. **Status overview:** one row per story with its ID and link, feature, actor, intended scope and status.
+4. **Coverage overview:** one row per owned story showing its main journey boundary, assessed criteria coverage and gaps or unknowns. This is separate from product status and does not imply the latest tests passed. Reference-only stories have no invented coverage row.
+5. **Features and stories:** group features under functional submodules when useful. Each feature has its stable ID, title, scope and specification state; each owned story has its ID, actor, need, benefit and the three acceptance-criteria categories described below. Add an optional short journey when needed to understand a complex flow, links to dependencies and cross-domain owners, and per-criterion proof detail appropriate to the project's proof model.
+6. **Human validation:** record the reviewed story or boundary and date when product review actually occurred. A partial review must not be presented as a review of the entire module.
+7. **Implementation evidence:** link the smallest useful set of current entry points, rules and representative tests; identify what was actually examined. Keep technical revision attestations only when the project requires them.
+8. **Related documentation, confirmed gaps and unresolved decisions:** link canonical owners and distinguish verified gaps from not-assessed or undecided items. Do not treat a tracking issue as evidence that a gap exists.
 
-Example catalogue structure and rows:
+The module and catalogue may use project-specific layout, but their canonical ownership, reviewability and consistency must remain clear. Use focused sibling documents when their detail would obscure the main journey; link them rather than repeating the content. Preserve product facts while adopting the standard.
 
-```markdown
-# Feature catalogue
+Use a consistent, predictable story order across the module status overview, coverage overview and detailed stories, preferably stable ID order. Review the rendered reading order and keep it consistent when stories are added or moved.
 
-Intended product capabilities and their current assessment.
+## Acceptance criteria and status
 
-## Status legend
+Each owned story organizes its criteria under **Happy Path**, **Business Rules**, and **Edge & Error Cases**. If a category has no applicable behavior after review, explicitly say so instead of inventing a criterion. Write each criterion as one clear pass/fail outcome that survives a visual redesign; group attributes of one coherent result, and split independently failing rules or obligations. Keep visual presentation in the appropriate design or accessibility specification while preserving functional accessibility requirements. Review permissions, limits, errors, recovery and lifecycle outcomes when relevant. See [Acceptance and review](acceptance-and-review.md) for examples and status transitions.
 
-- 📝 Draft: the target behavior or acceptance contract is being defined.
-- 🧪 Validation: implementation is verified; product review is pending.
-- 🚧 In Progress: the defined story has incomplete or unverified criteria.
+The shared story statuses are 📝 Draft, 📋 To do, 🚧 In Progress, 🧪 Validation, ⏳ Awaiting, ✅ Done, 🚫 Abandoned and 🔗 Reference. A checkbox records implementation verification, not human acceptance. A story enters Validation after its applicable criteria are verified and Done only after required human product review. Unknown evidence or unknown progress must be labeled **Not assessed**, not inferred from an unchecked box. Awaiting identifies the blocker and prior or next state; Abandoned records the decision and reason. A reference story links its canonical owner instead of duplicating criteria or implying validation.
 
-## Modules
+## Change and review process
 
-| Module                      | Scope                        |
-| --------------------------- | ---------------------------- |
-| [Task management](tasks.md) | Tasks and their organization |
-
-## Features
-
-### Task management
-
-| ID                  | Feature                                                   | Intended scope      | Status                             |
-| ------------------- | --------------------------------------------------------- | ------------------- | ---------------------------------- |
-| `FEAT-TASK-ORG-001` | [Create a task](tasks.md#feat-task-org-001-create-a-task) | MVP execution scope | 📝 Draft                           |
-| `FEAT-TASK-002`     | [Assign a task](tasks.md#feat-task-002-assign-a-task)     | MVP execution scope | 1 🧪 Validation · 1 🚧 In Progress |
-```
-
-## Module file structure
-
-Each module file is the reference for its product model and feature specifications. Group related features in one file; a submodule label may clarify their grouping. Start with a short purpose, then use the sections below in order.
-
-### Product model
-
-Define the concepts, relationships, boundaries, and rules shared by multiple features. Explain product behavior and distinguish accepted decisions from provisional rules. Do not repeat the same model under every story or describe implementation details unless they affect the product contract.
-
-### Status overview
-
-List each story with these columns; when a feature has multiple stories, use one row per story:
-
-| Column         | Meaning                                                                      |
-| -------------- | ---------------------------------------------------------------------------- |
-| User story     | Stable story ID, linked to its story section.                                |
-| Feature        | Short capability title; use the same title for the default story.            |
-| Actor          | Person or external system seeking the outcome.                               |
-| Intended scope | Intended release or explicit proposed/undecided scope.                       |
-| Status         | Story state under the contract below; not a substitute for coverage details. |
-
-### Test coverage overview
-
-List the same stories with `User story`, `Main journey`, `Criteria coverage`, and `Gaps`. Identify the kind of journey and assessed coverage only when they have been mapped to evidence; otherwise use **Not assessed**. A coverage overview is not the result of the most recent test run. Do not invent a percentage or declare a gap closed without verification.
-
-### Features and user stories
-
-For each feature, use its feature ID and title as a heading. Record the submodule if applicable, intended scope, and specification status. Under it, write the default story with its own ID and the same title, then its checkbox criteria. Additional stories use numbered IDs under the same feature root. Group criteria into **Main journey** and **Business rules and edge cases** where applicable. Close the module with links to relevant product documents or decision records.
-
-The following is an illustrative module file. The actor and outcomes are examples, not requirements for every project:
-
-```markdown
-# Task management
-
-## Product model
-
-A task is work belonging to a project. Tasks may be organized without being duplicated.
-
-## Status overview
-
-| User story                                                  | Feature       | Actor          | Intended scope      | Status         |
-| ----------------------------------------------------------- | ------------- | -------------- | ------------------- | -------------- |
-| [US-TASK-ORG-001](#us-task-org-001-create-a-task)           | Create a task | Project member | MVP execution scope | 📝 Draft       |
-| [US-TASK-002-01](#us-task-002-01-assign-a-task-to-a-member) | Assign a task | Project member | MVP execution scope | 🧪 Validation  |
-| [US-TASK-002-02](#us-task-002-02-assign-a-task-to-a-team)   | Assign a task | Project member | MVP execution scope | 🚧 In Progress |
-
-## Test coverage overview
-
-| User story      | Main journey | Criteria coverage | Gaps         |
-| --------------- | ------------ | ----------------- | ------------ |
-| US-TASK-ORG-001 | Not assessed | Not assessed      | Not assessed |
-| US-TASK-002-01  | Not assessed | Not assessed      | Not assessed |
-| US-TASK-002-02  | Not assessed | Not assessed      | Not assessed |
-
-## Features
-
-### FEAT-TASK-ORG-001 Create a task
-
-**Submodule:** Task organization
-
-**Intended scope:** MVP execution scope
-
-**Specification status:** Draft for review
-
-#### US-TASK-ORG-001 Create a task
-
-**As** a project member
-
-**I want** to create a task
-
-**So that** my team can track work in the project
-
-##### Acceptance criteria
-
-###### Main journey
-
-- [ ] `AC-US-TASK-ORG-001-01` A member can create a task in an accessible project.
-
-###### Business rules and edge cases
-
-- [ ] `AC-US-TASK-ORG-001-02` A request without a task title is rejected.
-
-### FEAT-TASK-002 Assign a task
-
-**Intended scope:** MVP execution scope
-
-**Specification status:** Defined
-
-#### US-TASK-002-01 Assign a task to a member
-
-**As** a project member, **I want** to assign a task to a member, **so that** responsibility is clear.
-
-- [x] `AC-US-TASK-002-01-01` An authorized member can assign a task to a project member.
-
-Example evidence: the authorized assignment was observed at runtime; human product review is pending.
-
-#### US-TASK-002-02 Assign a task to a team
-
-**As** a project member, **I want** to assign a task to a team, **so that** the team can coordinate responsibility.
-
-- [ ] `AC-US-TASK-002-02-01` An authorized member can assign a task to a project team.
-
-The criterion has not been assessed; this status does not establish that work has started.
-
-## Related documentation
-
-Link to the project's product model and relevant decision records.
-```
-
-Write each criterion as one cohesive observable outcome or independently verifiable business rule with a clear pass/fail interpretation. Split outcomes that can fail independently or need materially different evidence; keep attributes of one cohesive result together when appropriate. Cover relevant happy paths, business rules, permissions, boundaries, errors, and recovery without making every category mandatory. Prefer product behavior that survives a visual redesign; place presentation-specific, accessibility, and design requirements in their appropriate scope. Record unresolved rules as unresolved rather than presenting them as settled criteria.
-
-## Create and maintain the catalogue
-
-1. Read the project's vision, decisions or ADRs, product model, scope, and open questions. Distinguish accepted decisions from proposals.
-2. Group the functional domains into modules. Identify distinct capabilities within each, using submodules only when they clarify the grouping. When discussing a module, check whether its IDs reflect the proposed structure and suggest changes where helpful. Do not turn UI clicks or implementation tasks into features.
-3. Assign stable IDs and add each feature to both the catalogue and its module file. State its actor, need, expected outcome, scope, and acceptance criteria.
-4. Capture shared concepts in the module product model. Specify feature-specific behavior in its story and criteria; refer to the project's decision records for the rationale.
-5. Populate status and coverage overviews from evidence. If the evidence has not been assessed, say so; an unassessed entry does not mean tests are absent or passing.
-6. Review consistency and links, preserve earlier requirements during migrations, and run the project's documentation and formatting checks.
-
-## Story status and evidence
-
-Use the icon and text together for these default story statuses in new catalogues; the text preserves meaning when icons are unavailable. Preserve an existing project's status conventions when adopting this guide. The module overview is authoritative for each story's status; the catalogue mirrors it for navigation.
-
-| Story status   | Meaning                                                                                                                               |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 📝 Draft       | Behavior or acceptance criteria are being defined.                                                                                    |
-| 📋 To do       | Sufficiently defined and accepted for work; implementation has not started.                                                           |
-| 🚧 In Progress | Implementation or verification is underway or incomplete.                                                                             |
-| 🧪 Validation  | Implementation verification is complete; required human review is ready or underway.                                                  |
-| ⏳ Awaiting    | Progress or review waits for a specific external action, decision, or dependency. Record what is awaited and the prior or next state. |
-| ✅ Done        | Applicable criteria are verified and required human acceptance is recorded.                                                           |
-| 🚫 Abandoned   | The authorized decision-maker decided not to pursue the story; retain the reason and history.                                         |
-| 🔗 Reference   | Another linked story owns the detailed behavior and validation.                                                                       |
-
-Do not infer a status from unchecked criteria or an absent test. When the correct status is unknown, record it as unassessed instead of inventing progress. Move to Validation only after applicable criteria are verified and to Done after required human review. A closed issue, merged PR, passing CI, or checked criteria alone do not prove acceptance. A reference story links its canonical owner without duplicating criteria or implying validation.
-
-- `[x]` means current code, observed runtime behavior, or appropriate test evidence has been examined and confirms implementation of that criterion. It does not independently record product acceptance.
-- `[ ]` means incomplete or unverified. Unverified does not mean absent; a checkbox alone does not establish that work has started.
-
-For a default new catalogue, explicitly label evidence **Not assessed** when it has not been examined; it is an evidence qualifier, not a verified delivery status. Record explicitly abandoned scope as **🚫 Abandoned**, with its decision linked where available; it is not proof of delivery. Do not infer either from an unchecked box. When progress is unknown, record status and evidence as unassessed rather than guessing.
-
-When behavior changes, identify affected criteria and prior product review. Mark affected criteria unverified until evidence is examined again, update the story status, and request renewed human review for the affected behavior before claiming acceptance. Retain unaffected verified evidence where its scope remains valid. A purely editorial change does not refresh a behavior-review date or imply a new product review. If dates are recorded, distinguish a document edit date from a behavior-review date.
-
-## Coverage and proof
-
-Keep intended implementation, implementation verification, expected test coverage, test execution results, and human product acceptance distinct. Inspect representative test assertions and their scope before treating a test as evidence for a criterion. A test marker, identifier, or file path provides traceability, not proof of assertion quality or a current passing run. Record unassessed coverage as such: a missing reference does not prove behavior or tests are absent.
-
-Choose proof appropriate to the rule, responsible boundary, and material failure risks. Distinguish focused tests, mocked journeys, and integrated journeys where relevant; no single layer proves every responsibility, and an integrated test is not mandatory for every criterion. Record known gaps and unresolved proof decisions without inventing percentages or results. Detailed proof registries are optional and proportional to the project.
-
-## Separate product facts and ownership
-
-Intended scope, specification, story status, current access, and coverage answer different questions. For example, a planned task assignment feature can have a defined specification and an unassessed story status and criteria, while current access and test coverage are also **Not assessed**. It may be documented before an interface or API exists. A planned release does not establish accessibility, implementation, acceptance, or coverage. To claim current access, inspect applicable entry points, permissions, and meaningful actions for the actors concerned; otherwise say access has not been assessed. Do not infer any of these dimensions from another.
-
-By default, the module document owns current product stories, criteria, and story statuses; the feature catalogue links to them and summarizes feature membership and status. Update both when membership or story status changes. Product decision records own decisions; issues, pull requests, and Git own delivery tracking and history. Link the relevant owners instead of copying requirements or creating parallel archives. Follow existing repository ownership and structure where present; this default is not permission to overwrite or reorganize established documentation.
+1. Read project instructions, product vision, decisions, current documentation and open questions. Separate accepted intent, proposals and unknowns.
+2. Establish each actor, distinct result, scope, owner, module and optional submodule. Verify access claims through actual entry points and permissions.
+3. Review the existing product model, stories, rules and representative implementation and tests. Discovering an existing test does not by itself establish product intent.
+4. Define or revise features, stories and categorized criteria. Resolve product decisions with the appropriate decision-maker or record them as unresolved. Review identifier structure and update consumers for authorized changes.
+5. Assess each criterion against current evidence and the intended proof boundary; distinguish unverified, missing and insufficient evidence. Update story status, human-review scope and date from actual evidence and review.
+6. Update the catalogue, module overview and links together. Keep delivery history in its canonical tracking system and preserve other requirements outside scope.
+7. Check acceptance quality, proof boundaries, status and checkbox consistency, ID uniqueness, links, rendered reading order and applicable project documentation checks. Report decisions, evidence, unverified references and validation actually performed.
