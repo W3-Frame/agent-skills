@@ -25,27 +25,29 @@ Start a new agent session if needed. Installation does not guarantee automatic s
 
 ## Documentation setup
 
-Install the standalone skill in the target project:
+Install the standalone skill globally for the agents you select:
 
 ```sh
-npx skills add W3-Frame/agent-skills --skill w3-documentation-management
+npx skills add W3-Frame/agent-skills --skill w3-documentation-management --global
 ```
 
 Alternatively, copy the entire `skills/w3-documentation-management` directory, including `references`, `templates`, and `scripts`, to your agent's skill directory. For Codex, use `.agents/skills/w3-documentation-management/` in the project or `~/.agents/skills/w3-documentation-management/` for personal use. Start a new session or restart the agent if needed.
 
 Explicitly invoke `w3-documentation-management` using your agent's syntax (for example, `$w3-documentation-management` in Codex) and describe the setup you need. The skill presents a tailored proposal and waits for your approval before applying setup changes. Installation alone does not guarantee discovery or automatic invocation; availability depends on the agent and session.
 
-## Install in a project
+## Install globally
 
-Run from the root of the repository where you want to use the skill, with Node.js and npm installed:
+With Node.js and npm installed, install the feature documentation skill for your user:
 
 ```sh
-npx skills add W3-Frame/agent-skills --skill w3-feature-documentation
+npx skills add W3-Frame/agent-skills --skill w3-feature-documentation --global
 ```
 
-Choose your agent when prompted. Installation is project-scoped by default; use `-g` to install for your user instead. Review the CLI's proposed changes before confirming. See the [skills CLI documentation](https://github.com/vercel-labs/skills#readme) for agent selection, updates, and other options.
+Choose your agents when prompted and review the CLI's proposed changes before confirming. A project-scoped copy can take precedence over a global installation depending on the agent; audit and remove obsolete project copies and wrappers when migrating, then verify actual discovery in a new session. See the [skills CLI documentation](https://github.com/vercel-labs/skills#readme) for agent selection, updates, and other options.
 
-Alternatively, copy the entire `skills/w3-feature-documentation` folder into the skill directory used by your agent. For Codex, use `.agents/skills/w3-feature-documentation/` in the target project or `~/.agents/skills/w3-feature-documentation/` for personal use. Copy the `references` folder as well. Restart the agent or start a new session if needed for discovery.
+Alternatively, copy the entire `skills/w3-feature-documentation` folder, including its references and templates, into your agent's global skill directory. For Codex, use `~/.agents/skills/w3-feature-documentation/`. Restart the agent or start a new session if needed for discovery. The [shared feature guide](skills/w3-feature-documentation/references/feature-guide.md) is also readable directly in this repository; do not maintain a separate copy in each project.
+
+Installed skills are snapshots: changes to this repository do not update them automatically. Use the skills CLI to check and update installations it manages. If you copied a bundle manually, replace the complete bundle manually, including new and removed resources. Verify the selected version and its references in each agent after updating.
 
 ## Use
 
@@ -54,7 +56,7 @@ Ask the agent to document a product capability, or explicitly invoke `w3-feature
 Install `w3-skill-improvement` as well to help capture useful improvements discovered while using W3 Frame skills:
 
 ```sh
-npx skills add W3-Frame/agent-skills --skill w3-skill-improvement
+npx skills add W3-Frame/agent-skills --skill w3-skill-improvement --global
 ```
 
 It searches for existing proposals and, when authorized, creates a sanitized issue in this repository. `w3-feature-documentation` invokes it when available and it discovers a concrete improvement. Skills do not run automatically on every agent action; install both skills in the same scope and agent for this workflow.
@@ -64,7 +66,7 @@ It searches for existing proposals and, when authorized, creates a sanitized iss
 Install `w3-git-github` for tracked delivery and relevant Git or GitHub tasks:
 
 ```sh
-npx skills add W3-Frame/agent-skills --skill w3-git-github
+npx skills add W3-Frame/agent-skills --skill w3-git-github --global
 ```
 
 The [manual setup guide](skills/w3-git-github/references/setup.md) covers project and user scope, explicit invocation and optional reminders for Codex and Claude Code. Installation or instruction-file changes are only performed when requested; automatic skill selection is not guaranteed.
