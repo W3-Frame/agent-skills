@@ -73,7 +73,7 @@
 | `AC-US-MODULE-SUB-001-02` | `PS-BACKEND-UNIT`     | Not assessed     | 🔎 Unverified |
 | `AC-US-MODULE-SUB-001-03` | `PS-FRONTEND-E2E`     | Not assessed     | 🔎 Unverified |
 
-[Replace the fictional strategies with applicable registry IDs. List the application and test types identified for each criterion in `Current Evidence`, without links or annotations; repeat that same inventory on each strategy row of the criterion. Assess the actual assertions and required boundaries before choosing a status. Record unknowns and confirmed gaps without treating a marker as proof.]
+[Replace the fictional strategies with applicable registry IDs. List only the application and test types whose examined assertions and applicable boundaries establish proof for each criterion in `Current Evidence`, without links or annotations; repeat that same evidence on each strategy row of the criterion. Use `Not assessed` before review, `None verified` after a partial review finds no sufficient proof, or `None identified` after a sufficiently complete search and review finds none. If all required types of a strategy are established, mark its row `✅ Met`; keep unexamined obligations unverified. Record unknowns and confirmed gaps without treating a marker as proof.]
 
 ##### Dependencies and Cross-domain Relationships
 
