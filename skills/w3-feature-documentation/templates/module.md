@@ -66,21 +66,14 @@
 
 <!-- For assessed stories with defined proof boundaries, use one row per criterion and strategy, or link the canonical assessment. All types in a strategy and all strategies assigned to a criterion are cumulative. Do not invent a proof target for an unresolved draft. -->
 
-| Acceptance Criterion      | Proof Strategy        | Current Evidence                      | Status        |
-| ------------------------- | --------------------- | ------------------------------------- | ------------- |
-| `AC-US-MODULE-SUB-001-01` | `PS-BACKEND-UNIT-E2E` | UNIT: Not assessed; E2E: Not assessed | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-01` | `PS-FRONTEND-E2E`     | E2E: Not assessed                     | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-02` | `PS-BACKEND-UNIT`     | UNIT: Not assessed                    | 🔎 Unverified |
-| `AC-US-MODULE-SUB-001-03` | `PS-FRONTEND-E2E`     | E2E: Not assessed                     | 🔎 Unverified |
+| Acceptance Criterion      | Proof Strategy        | Current Evidence | Status        |
+| ------------------------- | --------------------- | ---------------- | ------------- |
+| `AC-US-MODULE-SUB-001-01` | `PS-BACKEND-UNIT-E2E` | Not assessed     | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-01` | `PS-FRONTEND-E2E`     | Not assessed     | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-02` | `PS-BACKEND-UNIT`     | Not assessed     | 🔎 Unverified |
+| `AC-US-MODULE-SUB-001-03` | `PS-FRONTEND-E2E`     | Not assessed     | 🔎 Unverified |
 
-Proof boundaries and rationale:
-
-- `AC-US-MODULE-SUB-001-01` / `PS-BACKEND-UNIT-E2E`: [Name the backend outcome and required real boundary.]
-- `AC-US-MODULE-SUB-001-01` / `PS-FRONTEND-E2E`: [Name the client outcome and any mocked boundary.]
-- `AC-US-MODULE-SUB-001-02` / `PS-BACKEND-UNIT`: [Name the independently verified backend rule.]
-- `AC-US-MODULE-SUB-001-03` / `PS-FRONTEND-E2E`: [Name the client failure outcome and its boundary.]
-
-[Replace the fictional strategies with applicable registry IDs. List examined evidence separately by required test type and link representative tests; record unknowns and confirmed gaps without treating a file path or marker as proof. Link execution results separately when available.]
+[Replace the fictional strategies with applicable registry IDs. List the application and test types identified for each criterion in `Current Evidence`, without links or annotations; repeat that same inventory on each strategy row of the criterion. Assess the actual assertions and required boundaries before choosing a status. Record unknowns and confirmed gaps without treating a marker as proof.]
 
 ##### Dependencies and Cross-domain Relationships
 
