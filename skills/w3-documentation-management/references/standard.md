@@ -10,8 +10,8 @@ Use the same locations for the same kinds of information. Start with a root `REA
 | `docs/README.md`                                                       | Documentation navigation.                                                                        |
 | `docs/product/vision.md`, `docs/product/roadmap.md`                    | Product direction and outcomes; distinguish proposals from decisions.                            |
 | `docs/features/README.md`                                              | Product module and feature catalogue.                                                            |
-| `docs/features/<module>.md`                                            | Preferred module owner: stories and acceptance criteria.                                         |
-| `docs/features/<module>/README.md`                                     | Alternative module owner when additional focused files are useful.                               |
+| `docs/features/<module>/README.md`                                     | Default module owner: stories and acceptance criteria.                                           |
+| `docs/features/<module>.md`                                            | Alternative canonical owner for an existing single-file module.                                  |
 | `docs/implementation/README.md`, `docs/implementation/architecture.md` | Technical navigation and shared current behavior. Add focused capability files only when useful. |
 | `docs/adr/README.md`, `docs/adr/NNNN-short-title.md`                   | ADR guidance, manually maintained index and individual consequential decisions.                  |
 | `docs/development/README.md`, `docs/development/testing.md`            | Contributor and development guidance.                                                            |
