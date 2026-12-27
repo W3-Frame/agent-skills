@@ -24,9 +24,9 @@
 
 ## Test Coverage Overview
 
-| User Story          | Main Journey | Criteria Coverage | Gaps         |
-| ------------------- | ------------ | ----------------- | ------------ |
-| `US-MODULE-SUB-001` | Not assessed | Not assessed      | Not assessed |
+| User Story          | Main Journey    | Coverage Target | Gaps         |
+| ------------------- | --------------- | --------------- | ------------ |
+| `US-MODULE-SUB-001` | 🔎 Not assessed | 🔎 Not assessed | Not assessed |
 
 <!-- Describe verified gaps separately from unknown evidence. This overview is not a test-run result. -->
 
