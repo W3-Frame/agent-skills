@@ -24,11 +24,11 @@
 
 ## Test Coverage Overview
 
-| User Story          | Main Journey    | Coverage Target | Gaps         |
-| ------------------- | --------------- | --------------- | ------------ |
-| `US-MODULE-SUB-001` | 🔎 Not assessed | 🔎 Not assessed | Not assessed |
+| User Story          | Main Journey    | Coverage Target                            | Gaps                                       |
+| ------------------- | --------------- | ------------------------------------------ | ------------------------------------------ |
+| `US-MODULE-SUB-001` | 🔎 Not assessed | ⚠️ 1/3 met · 1 insufficient · 1 unverified | `AC-US-MODULE-SUB-001-02`; 1 AC unverified |
 
-<!-- Describe verified gaps separately from unknown evidence. This overview is not a test-run result. -->
+<!-- This fictional overview matches the three example assessment rows below. Replace it with actual assessment: count each owned criterion once, list insufficient or confirmed missing IDs, and identify unverified criteria and pending decisions separately. Partial proof plus an unknown obligation is one insufficient criterion, not two. This overview is not a test-run, implementation or human-acceptance result. -->
 
 **Proof strategy registry:** [Project proof strategies]({{proof-strategy-path}})
 
